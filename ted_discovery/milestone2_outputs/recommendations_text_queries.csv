@@ -1,0 +1,16 @@
+rank,talk_id,title,speaker,similarity,query
+1,1813,A mouse. A laser beam. A manipulated memory.,Steve Ramirez,0.1507,how sleep affects memory and the brain
+2,23117,The surprising link between stress and memory,Elizabeth Cox,0.1237,how sleep affects memory and the brain
+3,24257,How memories form and how we lose them,Catharine Young,0.1072,how sleep affects memory and the brain
+4,17698,How sound can hack your memory while you sleep,Greg Gage,0.1068,how sleep affects memory and the brain
+5,2753,The benefits of a good night's sleep,Shai Marcu,0.1056,how sleep affects memory and the brain
+1,2331,Why climate change is a threat to human rights,Mary Robinson,0.1797,climate change and renewable energy
+2,2562,A small country with big ideas to get rid of fossil fuels,Monica Araya,0.1552,climate change and renewable energy
+3,48919,"How to bring affordable, sustainable electricity to Africa",Rose M. Mutiso,0.1424,climate change and renewable energy
+4,2480,The inside story of the Paris climate agreement,Christiana Figueres,0.1321,climate change and renewable energy
+5,1850,Let's go all-in on selling sustainability,Steve Howard,0.1273,climate change and renewable energy
+1,407,Do the green thing,Andy Hobsbawm,0.1248,why schools should teach creativity
+2,1219,Shake up your story,Raghava KK,0.0942,why schools should teach creativity
+3,809,Teaching one child at a time,Shukla Bose,0.0885,why schools should teach creativity
+4,24504,The left brain vs. right brain myth,Elizabeth Waters,0.0871,why schools should teach creativity
+5,52396,Why I draw with robots,Sougwen Chung,0.0852,why schools should teach creativity

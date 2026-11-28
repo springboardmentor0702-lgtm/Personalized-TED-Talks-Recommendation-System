@@ -1,0 +1,117 @@
+PASS [OS light, app light] login: heading uses the light palette ink
+PASS [OS light, app light] login: header brand + field labels use the theme ink
+PASS [OS light, app light] login: light surface (page 194 > 150, card 215 > 190)
+PASS [OS light, app light] login: input fill is the light paper, not white/blue
+PASS [OS light, app light] login: input text is ink and reads >= 7:1 on the fill
+PASS [OS light, app light] login: primary button label is pale on the purple gradient
+PASS [OS light, app light] typed email text readable (>= 7:1)
+PASS [OS light, app light] eye icon reveals the password
+PASS [OS light, app light] eye icon hides it again
+PASS [OS light, app light] autofill keeps the theme fill and ink
+PASS [OS light, app light] signup: heading uses the light palette ink
+PASS [OS light, app light] signup: header brand + field labels use the theme ink
+PASS [OS light, app light] signup: light surface (page 196 > 150, card 221 > 190)
+PASS [OS light, app light] signup: input fill is the light paper, not white/blue
+PASS [OS light, app light] signup: input text is ink and reads >= 7:1 on the fill
+PASS [OS light, app light] signup: primary button label is pale on the purple gradient
+PASS [OS light, app light] forgot: heading uses the light palette ink
+PASS [OS light, app light] forgot: header brand + field labels use the theme ink
+PASS [OS light, app light] forgot: light surface (page 191 > 150, card 203 > 190)
+PASS [OS light, app light] forgot: input fill is the light paper, not white/blue
+PASS [OS light, app light] forgot: input text is ink and reads >= 7:1 on the fill
+PASS [OS light, app light] forgot: primary button label is pale on the purple gradient
+PASS [OS light, app light] toggling the theme on the auth page changes it (rgb(24, 19, 32) -> rgb(227, 222, 235))
+PASS [OS light, app light] reset: heading uses the light palette ink
+PASS [OS light, app light] reset: header brand + field labels use the theme ink
+PASS [OS light, app light] reset: light surface (page 192 > 150, card 203 > 190)
+PASS [OS light, app light] reset: input fill is the light paper, not white/blue
+PASS [OS light, app light] reset: input text is ink and reads >= 7:1 on the fill
+PASS [OS light, app light] reset: primary button label is pale on the purple gradient
+PASS [OS light, app dark] login: heading uses the dark palette ink
+PASS [OS light, app dark] login: header brand + field labels use the theme ink
+PASS [OS light, app dark] login: dark surface (page 18 < 90, card 40 < 70)
+PASS [OS light, app dark] login: input fill is the dark palette (not bright)
+PASS [OS light, app dark] login: input text is pale and reads >= 7:1 on the fill
+PASS [OS light, app dark] typed email text readable (>= 7:1)
+PASS [OS light, app dark] eye icon reveals the password
+PASS [OS light, app dark] eye icon hides it again
+PASS [OS light, app dark] autofill keeps the theme fill and ink
+PASS [OS light, app dark] signup: heading uses the dark palette ink
+PASS [OS light, app dark] signup: header brand + field labels use the theme ink
+PASS [OS light, app dark] signup: dark surface (page 19 < 90, card 36 < 70)
+PASS [OS light, app dark] signup: input fill is the dark palette (not bright)
+PASS [OS light, app dark] signup: input text is pale and reads >= 7:1 on the fill
+PASS [OS light, app dark] forgot: heading uses the dark palette ink
+PASS [OS light, app dark] forgot: header brand + field labels use the theme ink
+PASS [OS light, app dark] forgot: dark surface (page 16 < 90, card 36 < 70)
+PASS [OS light, app dark] forgot: input fill is the dark palette (not bright)
+PASS [OS light, app dark] forgot: input text is pale and reads >= 7:1 on the fill
+PASS [OS light, app dark] toggling the theme on the auth page changes it (rgb(227, 222, 235) -> rgb(24, 19, 32))
+PASS [OS light, app dark] reset: heading uses the dark palette ink
+PASS [OS light, app dark] reset: header brand + field labels use the theme ink
+PASS [OS light, app dark] reset: dark surface (page 21 < 90, card 35 < 70)
+PASS [OS light, app dark] reset: input fill is the dark palette (not bright)
+PASS [OS light, app dark] reset: input text is pale and reads >= 7:1 on the fill
+PASS [OS dark, app light] login: heading uses the light palette ink
+PASS [OS dark, app light] login: header brand + field labels use the theme ink
+PASS [OS dark, app light] login: light surface (page 194 > 150, card 215 > 190)
+PASS [OS dark, app light] login: input fill is the light paper, not white/blue
+PASS [OS dark, app light] login: input text is ink and reads >= 7:1 on the fill
+PASS [OS dark, app light] login: primary button label is pale on the purple gradient
+PASS [OS dark, app light] typed email text readable (>= 7:1)
+PASS [OS dark, app light] eye icon reveals the password
+PASS [OS dark, app light] eye icon hides it again
+PASS [OS dark, app light] autofill keeps the theme fill and ink
+PASS [OS dark, app light] signup: heading uses the light palette ink
+PASS [OS dark, app light] signup: header brand + field labels use the theme ink
+PASS [OS dark, app light] signup: light surface (page 196 > 150, card 221 > 190)
+PASS [OS dark, app light] signup: input fill is the light paper, not white/blue
+PASS [OS dark, app light] signup: input text is ink and reads >= 7:1 on the fill
+PASS [OS dark, app light] signup: primary button label is pale on the purple gradient
+PASS [OS dark, app light] forgot: heading uses the light palette ink
+PASS [OS dark, app light] forgot: header brand + field labels use the theme ink
+PASS [OS dark, app light] forgot: light surface (page 191 > 150, card 203 > 190)
+PASS [OS dark, app light] forgot: input fill is the light paper, not white/blue
+PASS [OS dark, app light] forgot: input text is ink and reads >= 7:1 on the fill
+PASS [OS dark, app light] forgot: primary button label is pale on the purple gradient
+PASS [OS dark, app light] toggling the theme on the auth page changes it (rgb(24, 19, 32) -> rgb(227, 222, 235))
+PASS [OS dark, app light] reset: heading uses the light palette ink
+PASS [OS dark, app light] reset: header brand + field labels use the theme ink
+PASS [OS dark, app light] reset: light surface (page 192 > 150, card 203 > 190)
+PASS [OS dark, app light] reset: input fill is the light paper, not white/blue
+PASS [OS dark, app light] reset: input text is ink and reads >= 7:1 on the fill
+PASS [OS dark, app light] reset: primary button label is pale on the purple gradient
+PASS [OS dark, app dark] login: heading uses the dark palette ink
+PASS [OS dark, app dark] login: header brand + field labels use the theme ink
+PASS [OS dark, app dark] login: dark surface (page 18 < 90, card 40 < 70)
+PASS [OS dark, app dark] login: input fill is the dark palette (not bright)
+PASS [OS dark, app dark] login: input text is pale and reads >= 7:1 on the fill
+PASS [OS dark, app dark] typed email text readable (>= 7:1)
+PASS [OS dark, app dark] eye icon reveals the password
+PASS [OS dark, app dark] eye icon hides it again
+PASS [OS dark, app dark] autofill keeps the theme fill and ink
+PASS [OS dark, app dark] signup: heading uses the dark palette ink
+PASS [OS dark, app dark] signup: header brand + field labels use the theme ink
+PASS [OS dark, app dark] signup: dark surface (page 20 < 90, card 36 < 70)
+PASS [OS dark, app dark] signup: input fill is the dark palette (not bright)
+PASS [OS dark, app dark] signup: input text is pale and reads >= 7:1 on the fill
+PASS [OS dark, app dark] forgot: heading uses the dark palette ink
+PASS [OS dark, app dark] forgot: header brand + field labels use the theme ink
+PASS [OS dark, app dark] forgot: dark surface (page 16 < 90, card 36 < 70)
+PASS [OS dark, app dark] forgot: input fill is the dark palette (not bright)
+PASS [OS dark, app dark] forgot: input text is pale and reads >= 7:1 on the fill
+PASS [OS dark, app dark] toggling the theme on the auth page changes it (rgb(227, 222, 235) -> rgb(24, 19, 32))
+PASS [OS dark, app dark] reset: heading uses the dark palette ink
+PASS [OS dark, app dark] reset: header brand + field labels use the theme ink
+PASS [OS dark, app dark] reset: dark surface (page 21 < 90, card 35 < 70)
+PASS [OS dark, app dark] reset: input fill is the dark palette (not bright)
+PASS [OS dark, app dark] reset: input text is pale and reads >= 7:1 on the fill
+PASS [OS light] login: light and dark are visibly different (page luminance gap 177 > 80)
+PASS [OS light] signup: light and dark are visibly different (page luminance gap 177 > 80)
+PASS [OS light] forgot: light and dark are visibly different (page luminance gap 174 > 80)
+PASS [OS light] reset: light and dark are visibly different (page luminance gap 172 > 80)
+PASS [OS dark] login: light and dark are visibly different (page luminance gap 176 > 80)
+PASS [OS dark] signup: light and dark are visibly different (page luminance gap 177 > 80)
+PASS [OS dark] forgot: light and dark are visibly different (page luminance gap 174 > 80)
+PASS [OS dark] reset: light and dark are visibly different (page luminance gap 172 > 80)
+SUMMARY auththeme: 116/116 passed

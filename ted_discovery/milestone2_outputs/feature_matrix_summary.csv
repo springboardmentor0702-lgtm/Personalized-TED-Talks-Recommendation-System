@@ -1,0 +1,4 @@
+matrix,rows (talks),columns (terms),non-zeros,density %,memory MB (sparse),all-zero rows,terms/row mean,terms/row median,terms/row max
+transcript TF-IDF,4005,50000,2126860,1.0621,17.0,5,531.1,537.0,2235
+tag TF-IDF,4005,457,31700,1.732,0.3,0,7.9,7.0,33
+combined (weighted),4005,50457,2158560,1.0682,17.3,0,539.0,546.0,2243

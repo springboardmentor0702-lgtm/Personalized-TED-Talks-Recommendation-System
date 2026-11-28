@@ -1,0 +1,163 @@
+{
+  "module": "Module 3 \u2013 Feature Engineering and Vectorization",
+  "dataset": {
+    "file": "ted_talks_prepared.csv",
+    "rows_in_file": 4005,
+    "invalid_ids_dropped": 0,
+    "duplicate_ids_dropped": 0,
+    "talks_used": 4005,
+    "talks_with_transcript": 4000,
+    "talks_with_tags": 4005,
+    "columns_used": [
+      "talk_id",
+      "transcript",
+      "topics",
+      "title",
+      "speaker_1",
+      "views",
+      "url",
+      "related_talk_ids"
+    ]
+  },
+  "tag_format_detected": "pipe",
+  "parameters": {
+    "transcript_tfidf": {
+      "max_features": 50000,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3,
+      "max_df": 0.85,
+      "sublinear_tf": true,
+      "strip_accents": "unicode",
+      "lowercase": true,
+      "dtype": "float32"
+    },
+    "transcript_stop_words": 344,
+    "tag_tfidf": {
+      "min_df": 1,
+      "max_df": 1.0,
+      "binary": true,
+      "lowercase": false,
+      "token_pattern": "[^\\s]+",
+      "dtype": "float32"
+    },
+    "weights_requested": [
+      0.5,
+      0.5
+    ],
+    "weights_normalised": [
+      0.5,
+      0.5
+    ],
+    "seed": 42
+  },
+  "dimensions": {
+    "transcript_matrix": [
+      4005,
+      50000
+    ],
+    "tag_matrix": [
+      4005,
+      457
+    ],
+    "combined_matrix": [
+      4005,
+      50457
+    ],
+    "similarity_matrix": [
+      4005,
+      4005
+    ]
+  },
+  "similarity_check": [
+    {
+      "matrix": "transcript",
+      "shape": "(4005, 4005)",
+      "finite": "True",
+      "min": "0.0",
+      "max": "1.0",
+      "mean (off-diagonal)": "0.042363934218883514",
+      "symmetric": "True"
+    },
+    {
+      "matrix": "tags",
+      "shape": "(4005, 4005)",
+      "finite": "True",
+      "min": "0.0",
+      "max": "1.0",
+      "mean (off-diagonal)": "0.04040660709142685",
+      "symmetric": "True"
+    },
+    {
+      "matrix": "combined",
+      "shape": "(4005, 4005)",
+      "finite": "True",
+      "min": "0.0",
+      "max": "1.0",
+      "mean (off-diagonal)": "0.04138527438044548",
+      "symmetric": "True"
+    }
+  ],
+  "interaction_data": {
+    "genuine_interaction_data_found": false,
+    "user_like_columns_found": [],
+    "feedback_like_columns_found": [],
+    "candidate_files_found": [],
+    "collaborative_filtering_implemented": false,
+    "dataset_structure": "Univariate talk-level catalog (1 row = 1 talk; 4,005 unique talks)",
+    "reason": "No user-level interaction records exist. The dataset contains 4,005 unique TED talks with talk-level aggregate metrics ('views', 'comments'), but lacks user IDs, user sessions, explicit ratings, or individual watch histories. A bipartite user-item interaction matrix R in R^(|U| x |I|) cannot be constructed without user entities. Per project requirements, no synthetic users, simulated ratings, or fake interactions were fabricated. Collaborative filtering is therefore not implemented, and the system relies strictly on content-based filtering."
+  },
+  "embedding_techniques": {
+    "embedding_representation_exists": false,
+    "existing_embedding_files": [],
+    "libraries_installed": {
+      "gensim": false,
+      "torch": false,
+      "transformers": false,
+      "sentence_transformers": false
+    },
+    "model_options_evaluated": {
+      "Word2Vec": {
+        "feasible_in_current_env": false,
+        "requirements": "gensim library, corpus tokenization, ~100MB RAM or ~1.5GB pre-trained vectors",
+        "status": "Not installed in existing .venv; requires training on transcripts or external vectors."
+      },
+      "Sentence_Transformers": {
+        "feasible_in_current_env": false,
+        "recommended_model": "sentence-transformers/all-MiniLM-L6-v2 (384-dimensional dense vectors)",
+        "requirements": "PyTorch (~800MB-2GB install), sentence-transformers, ~120MB model weights",
+        "status": "Not installed in existing .venv; skipped to preserve environment stability and avoid forced package upgrades."
+      }
+    },
+    "baseline_implemented": "TF-IDF (Transcripts + Topic Tags)",
+    "recommendation": "TF-IDF provides a robust, fully deterministic, highly interpretable, and reproducible baseline that meets all Module 3 requirements without introducing multi-gigabyte dependencies or risk of breaking existing environment packages. Dense sentence embeddings are designed as an optional future enhancement for Module 4/5."
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "files": {
+    "transcript_vectorizer": "milestone2_outputs/tfidf_transcript_vectorizer.joblib",
+    "tag_vectorizer": "milestone2_outputs/tfidf_tags_vectorizer.joblib",
+    "transcript_matrix": "milestone2_outputs/transcript_tfidf.npz",
+    "tag_matrix": "milestone2_outputs/tag_tfidf.npz",
+    "combined_matrix": "milestone2_outputs/combined_features.npz",
+    "talk_index": "milestone2_outputs/talk_index.csv",
+    "top_transcript_terms": "milestone2_outputs/top_transcript_terms.csv",
+    "tag_terms": "milestone2_outputs/tag_terms.csv",
+    "feature_matrix_summary": "milestone2_outputs/feature_matrix_summary.csv",
+    "similarity_transcript": "milestone2_outputs/similarity_transcript.npy",
+    "similarity_tags": "milestone2_outputs/similarity_tags.npy",
+    "similarity_combined": "milestone2_outputs/similarity_combined.npy",
+    "recommendation_examples": "milestone2_outputs/recommendations_top5_examples.csv",
+    "text_query_recommendations": "milestone2_outputs/recommendations_text_queries.csv",
+    "top5_neighbors_all_talks": "milestone2_outputs/top5_neighbors_all_talks.csv",
+    "proxy_check": "milestone2_outputs/proxy_check_related_talks.csv",
+    "interaction_data_check": "milestone2_outputs/interaction_data_check.json",
+    "embedding_techniques_evaluation": "milestone2_outputs/embedding_techniques_evaluation.json"
+  }
+}

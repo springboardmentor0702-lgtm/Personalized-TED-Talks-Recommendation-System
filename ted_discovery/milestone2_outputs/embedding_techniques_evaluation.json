@@ -1,0 +1,25 @@
+{
+  "embedding_representation_exists": false,
+  "existing_embedding_files": [],
+  "libraries_installed": {
+    "gensim": false,
+    "torch": false,
+    "transformers": false,
+    "sentence_transformers": false
+  },
+  "model_options_evaluated": {
+    "Word2Vec": {
+      "feasible_in_current_env": false,
+      "requirements": "gensim library, corpus tokenization, ~100MB RAM or ~1.5GB pre-trained vectors",
+      "status": "Not installed in existing .venv; requires training on transcripts or external vectors."
+    },
+    "Sentence_Transformers": {
+      "feasible_in_current_env": false,
+      "recommended_model": "sentence-transformers/all-MiniLM-L6-v2 (384-dimensional dense vectors)",
+      "requirements": "PyTorch (~800MB-2GB install), sentence-transformers, ~120MB model weights",
+      "status": "Not installed in existing .venv; skipped to preserve environment stability and avoid forced package upgrades."
+    }
+  },
+  "baseline_implemented": "TF-IDF (Transcripts + Topic Tags)",
+  "recommendation": "TF-IDF provides a robust, fully deterministic, highly interpretable, and reproducible baseline that meets all Module 3 requirements without introducing multi-gigabyte dependencies or risk of breaking existing environment packages. Dense sentence embeddings are designed as an optional future enhancement for Module 4/5."
+}

@@ -1,0 +1,249 @@
+/* ===== CURIO layer: video stages, headers, bands, auth, topics ===== */
+html,body,[data-testid="stMain"],.stApp{overflow-x:clip}
+.stage{position:absolute;inset:0;overflow:hidden;background-size:cover;background-position:50% 42%;background-color:var(--bg);z-index:0}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.stage .scrim{position:absolute;inset:0;pointer-events:none}
+.scrim-dark{background:linear-gradient(to bottom,rgba(4,1,9,.8) 0%,rgba(4,1,9,.62) 22%,rgba(4,1,9,.5) 60%)}
+.scrim-light{background:linear-gradient(to bottom,rgba(4,1,9,.82) 0%,rgba(4,1,9,.74) 30%,rgba(4,1,9,.7) 100%)}
+@media (prefers-reduced-motion:reduce){.stage video{display:none}}
+
+/* header over the page's own clip */
+.stApp:has(.st-key-vhead) [data-testid="stMainBlockContainer"]{max-width:none;padding:0}
+.st-key-vhead{position:relative;isolation:isolate;min-height:clamp(25rem,54vh,35rem);display:flex!important;flex-direction:column!important;gap:0!important;
+  padding:1.2rem clamp(1.2rem,4vw,3.6rem) 2.8rem;--g:var(--glass-ink);--gr:var(--glass-ink-rgb);overflow:hidden}
+.st-key-vhead>[data-testid="stElementContainer"]:has(.stage){position:absolute;inset:0;margin:0;width:auto;height:auto;z-index:0}
+.st-key-vhead>*{position:relative;z-index:1}
+.st-key-vhead>[data-testid="stElementContainer"]:has(.stage){position:absolute}
+.st-key-vhead .st-key-topbar{border-bottom:none;margin-bottom:0;padding:.2rem 0;width:100%}
+.st-key-vhead .page-head{margin:auto 0 0;padding-top:3rem;max-width:56rem}
+.st-key-vhead .eyebrow,.st-key-vhead .display,.st-key-vhead .lede{color:var(--g)!important;text-shadow:0 1px 22px rgba(4,1,9,.6)}
+.st-key-vhead .eyebrow::before{background:var(--g)}
+.st-key-vhead .display em{color:var(--g);font-style:italic}
+.st-key-vhead .st-key-brand [data-testid="stPageLink"] p,.st-key-vhead .st-key-nav_links [data-testid="stPageLink"] p{color:var(--g)!important;text-shadow:0 1px 14px rgba(4,1,9,.55)}
+.st-key-vhead .st-key-nav_links [data-testid="stPageLink"] a{color:var(--g)}
+.st-key-vhead .st-key-nav_links [data-testid="stPageLink"] a:hover{background:rgba(var(--gr),.14);color:var(--g)}
+.st-key-vhead .st-key-theme_toggle button,.st-key-vhead .st-key-nav_menu [data-testid="stPopover"] button,.st-key-hero .st-key-nav_menu [data-testid="stPopover"] button{
+  color:var(--g)!important;border-color:rgba(var(--gr),.8)!important;background:rgba(var(--gr),.08)!important;backdrop-filter:blur(8px)}
+.st-key-vhead .st-key-theme_toggle button p,.st-key-vhead .st-key-nav_menu [data-testid="stPopover"] button p{color:var(--g)!important}
+/* auth actions in the top bar: clear glass over footage */
+.st-key-nav_login a,.st-key-nav_signup a,.st-key-nav_user a{padding:.42rem .9rem!important;border-radius:9px;min-height:0!important;text-decoration:none!important;font-size:.84rem;font-weight:600;border:1px solid var(--line-strong);color:var(--ink)!important}
+.st-key-nav_login p,.st-key-nav_signup p,.st-key-nav_user p{font-size:.84rem!important;font-weight:600}
+.st-key-vhead .st-key-nav_login a,.st-key-vhead .st-key-nav_signup a,.st-key-vhead .st-key-nav_user a,
+.st-key-hero .st-key-nav_login a,.st-key-hero .st-key-nav_signup a,.st-key-hero .st-key-nav_user a{color:var(--g)!important;border-color:rgba(var(--gr),.8);
+  background:linear-gradient(135deg,rgba(var(--gr),.14),rgba(var(--gr),.03) 55%,rgba(var(--gr),.08));backdrop-filter:blur(3px) brightness(.62) saturate(1.3);
+  -webkit-backdrop-filter:blur(3px) brightness(.62) saturate(1.3);box-shadow:inset 0 1px 0 rgba(var(--gr),.55),inset 0 -1px 0 rgba(var(--gr),.14)}
+.st-key-vhead .st-key-nav_login p,.st-key-vhead .st-key-nav_signup p,.st-key-vhead .st-key-nav_user p,
+.st-key-hero .st-key-nav_login p,.st-key-hero .st-key-nav_signup p,.st-key-hero .st-key-nav_user p{color:var(--g)!important}
+.st-key-nav_signup a{background:var(--wash-2)}
+.st-key-vhead .st-key-nav_login a:hover,.st-key-vhead .st-key-nav_signup a:hover,.st-key-hero .st-key-nav_login a:hover,.st-key-hero .st-key-nav_signup a:hover{border-color:var(--g)}
+
+/* constrained body below the header */
+.st-key-body{width:100%;max-width:1240px;margin:0 auto;padding:2.4rem 2.25rem 3rem}
+.stApp:has(.st-key-hero) .st-key-body{max-width:none}
+.vband{position:relative;isolation:isolate;margin:3.2rem calc(50% - 50vw) 0;width:100vw;min-height:18rem;display:flex;align-items:flex-end;overflow:hidden;
+  padding:3rem max(1.2rem,calc(50vw - 620px + 2.25rem));--g:var(--glass-ink);--gr:var(--glass-ink-rgb)}
+.vband-copy{position:relative;z-index:1;max-width:38rem}
+.vband-copy .h2,.vband-copy .h2 em{color:var(--g)!important;text-shadow:0 1px 22px rgba(4,1,9,.6)}
+.vband-copy p{color:var(--g);font-size:1rem;line-height:1.6;margin:0;text-shadow:0 1px 16px rgba(4,1,9,.6)}
+
+/* home: the doorway fills the viewport */
+.stApp:has(.st-key-hero) .stage-hero{position:fixed;inset:0;z-index:0}
+.stApp:has(.st-key-hero) .stage-hero .scrim{background:radial-gradient(ellipse 70% 80% at 0% 100%,rgba(4,1,9,.62) 0%,rgba(4,1,9,0) 70%),linear-gradient(to bottom,rgba(4,1,9,.38) 0%,rgba(4,1,9,0) 22%)}
+.stApp:has(.st-key-hero) .stage-hero video{object-position:50% 40%}
+.st-key-hero>[data-testid="stElementContainer"]:has(.stage){position:absolute;height:0;width:0;overflow:visible}
+@media (max-width:820px){.stage-hero video{object-position:50% 28%}}
+
+/* topic toggles */
+.st-key-topic_grid,.st-key-phrase_grid{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:.45rem!important;margin:0 0 .8rem}
+.st-key-topic_grid [data-testid="stElementContainer"],.st-key-phrase_grid [data-testid="stElementContainer"]{width:auto!important}
+.st-key-topic_grid button,.st-key-phrase_grid button{padding:.32rem .75rem!important;font-size:.82rem!important;border-radius:6px!important}
+.st-key-topic_grid button p,.st-key-phrase_grid button p{font-size:.82rem!important;font-weight:500!important}
+.st-key-topic_grid button[kind="primary"]{background:var(--primary)!important;border-color:var(--ink)!important}
+
+/* actions under each talk */
+[class*="st-key-act_r_"],[class*="st-key-act_p_"],[class*="st-key-lib_act_"],.st-key-login_hint{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:.6rem!important;margin:-.4rem 0 .6rem}
+[class*="st-key-act_r_"] [data-testid="stElementContainer"],[class*="st-key-act_p_"] [data-testid="stElementContainer"],[class*="st-key-lib_act_"] [data-testid="stElementContainer"]{width:auto!important}
+[class*="st-key-act_r_"],[class*="st-key-act_p_"]{margin-left:4.6rem}
+@media (max-width:820px){[class*="st-key-act_r_"],[class*="st-key-act_p_"]{margin-left:0}}
+
+/* source card (More Like This) */
+.source-card{border:1px solid var(--line-strong);border-left:3px solid var(--emph);border-radius:0 10px 10px 0;background:var(--wash);padding:1.2rem 1.4rem;margin:0 0 1.6rem;max-width:52rem}
+.source-title{font-family:'Fraunces',serif;font-weight:400;font-size:1.7rem;letter-spacing:-.02em;line-height:1.1;margin:.4rem 0 .3rem;color:var(--ink)}
+
+/* auth card */
+
+/* nav collapses earlier now that the bar also holds auth actions */
+@media (max-width:1100px){.st-key-nav_links{display:none!important}.st-key-nav_menu{display:block!important}}
+@media (min-width:1101px){[data-testid="stLayoutWrapper"]:has(>.st-key-nav_menu),[data-testid="stElementContainer"]:has(.st-key-nav_menu){display:none!important}}
+@media (max-width:640px){.st-key-nav_login,.st-key-nav_signup{display:none!important}.st-key-vhead{min-height:24rem}.st-key-body{padding:1.8rem 1.2rem 2.5rem}.vband{padding:2rem 1.2rem}}
+
+.st-key-nav_login [data-testid="stPageLink"],.st-key-nav_signup [data-testid="stPageLink"],.st-key-nav_user [data-testid="stPageLink"]{width:auto!important}
+.st-key-nav_login p,.st-key-nav_signup p,.st-key-nav_user p{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+[data-baseweb="select"] [class*="laceholder"],[data-baseweb="select"] div[aria-hidden="true"]{color:var(--ink-65)!important;opacity:1!important}
+.stApp:has(.st-key-vhead) [data-testid="stMainBlockContainer"]>[data-testid="stVerticalBlock"],.stApp:has(.st-key-hero) [data-testid="stMainBlockContainer"]>[data-testid="stVerticalBlock"]{gap:0!important}
+.st-key-body{display:flex;flex-direction:column;gap:.9rem}
+.st-key-nav_login a,.st-key-nav_signup a,.st-key-nav_user a{overflow:visible!important;width:max-content!important;max-width:none!important}
+.st-key-hero .st-key-theme_toggle button{border-color:rgba(var(--gr),.8)!important}
+
+/* ---- contrast fixes found by the pixel audit ---- */
+.st-key-body [data-testid="stPageLink"] a,.st-key-body [data-testid="stPageLink"] p{color:var(--ink)!important}
+.st-key-body .st-key-footer_links [data-testid="stPageLink"] a,.st-key-body .st-key-footer_links [data-testid="stPageLink"] p{color:var(--ink-80)!important}
+.st-key-body .st-key-footer_links [data-testid="stPageLink"] a:hover p{color:var(--ink)!important}
+.st-key-vhead :focus-visible,.st-key-hero :focus-visible{outline:2px solid var(--g)!important;outline-offset:3px!important}
+[data-testid="stExpander"] summary{border-bottom:1px solid transparent}
+.stApp code,.stApp [data-testid="stMarkdownContainer"] code{color:var(--ink)!important;background:var(--wash-2)!important}
+.stButton>button:disabled{opacity:1!important;color:var(--ink-65)!important;border-style:dashed!important;cursor:not-allowed}
+.stButton>button:disabled p{color:var(--ink-65)!important}
+[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p{color:var(--ink-80)!important;opacity:1!important}
+[data-testid="stSkipToContent"],[data-testid="stSkipToContent"]:focus{color:var(--ink)!important;background:var(--bg)!important;border:2px solid var(--ink)!important;padding:.5rem .8rem!important;z-index:9999}
+/* Streamlit 1.67 draws inputs without baseweb hooks: style the bordered wrappers directly */
+[data-testid="stTextInputRootElement"],[data-testid="stTextAreaRootElement"],[data-testid="stNumberInputContainer"],
+[data-testid="stSelectbox"]>div>div:has(input),[data-testid="stMultiSelect"]>div>div:has(input){border:1px solid var(--ctl)!important;border-radius:8px!important;
+  background:linear-gradient(var(--wash),var(--wash)),var(--bg)!important;color:var(--ink)!important}
+[data-testid="stTextInputRootElement"]:focus-within,[data-testid="stTextAreaRootElement"]:focus-within,[data-testid="stNumberInputContainer"]:focus-within,
+[data-testid="stSelectbox"]>div>div:has(input:focus),[data-testid="stMultiSelect"]>div>div:has(input:focus){border-color:var(--ink)!important;box-shadow:0 0 0 2px var(--focus)!important}
+.stApp input,.stApp textarea{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;caret-color:var(--ink)}
+.stApp input::placeholder,.stApp textarea::placeholder{color:var(--ink-65)!important;-webkit-text-fill-color:var(--ink-65)!important;opacity:1!important}
+[data-testid="stSelectbox"] svg,[data-testid="stMultiSelect"] svg,[data-testid="stTextInputRootElement"] svg{color:var(--ink-80)!important;fill:var(--ink-80)!important}
+[data-testid="stTextInputRootElement"] button{background:transparent!important;color:var(--ink)!important}
+[data-testid="stExpander"] summary,[data-testid="stExpander"] summary *{color:var(--ink)!important}
+[data-testid="stExpanderDetails"] *{color:inherit}
+[data-testid*="Alert"],[data-testid*="Alert"] *{color:var(--ink)!important;fill:var(--ink)!important}
+[data-testid*="Alert"]{background:var(--wash)!important;border:1px solid var(--ctl)!important;border-radius:8px}
+
+[data-testid="stExpander"] details,[data-testid="stExpander"] summary{background:transparent!important}
+[data-testid="stFormSubmitButton"] button{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ctl)!important}
+[data-testid="stFormSubmitButton"] button p{color:var(--ink)!important}
+[role="listbox"],[data-testid="stSelectboxVirtualDropdown"],div:has(>[role="listbox"]),ul[role="listbox"]{background:var(--bg)!important;border:1px solid var(--ctl)!important;border-radius:10px!important;color:var(--ink)!important}
+[role="option"],[role="option"] *,[role="listbox"] li,[role="listbox"] li *{color:var(--ink)!important;background:transparent!important}
+[role="option"]:hover,[role="option"][aria-selected="true"],[role="listbox"] li:hover{background:var(--tint)!important}
+[data-testid="stTextInput"] button svg{color:var(--ink)!important;fill:var(--ink)!important}
+.st-key-d_k [data-testid="stWidgetLabel"] p{text-transform:none!important;letter-spacing:0!important;font-family:'Plus Jakarta Sans',sans-serif!important;font-size:.98rem!important;color:var(--ink)!important;font-weight:600!important}
+[data-testid="stSlider"] input,[data-testid="stSlider"] input[type="range"]{background:transparent!important;border-color:transparent!important}
+.st-key-nav_menu [data-testid="stPopover"] button,.st-key-nav_menu [data-testid="stPopover"] button p{white-space:nowrap!important;word-break:keep-all!important}
+.st-key-nav_menu [data-testid="stPopover"]{width:auto!important}
+[role="tooltip"],[role="tooltip"] *,[data-testid="stTooltipContent"],[data-testid="stTooltipContent"] *{background:var(--bg)!important;color:var(--ink)!important}
+[role="tooltip"],[data-testid="stTooltipContent"]{border:1px solid var(--ctl)!important;border-radius:6px}
+/* portrait phones and tablets: the bright doorway can sit behind the copy, so the scrim is bottom-heavy (palette dark) */
+@media (max-width:820px) and (orientation:portrait){
+  .stApp:has(.st-key-hero) .stage-hero .scrim{background:linear-gradient(to top,rgba(4,1,9,.9) 0%,rgba(4,1,9,.82) 38%,rgba(4,1,9,.5) 62%,rgba(4,1,9,0) 85%),linear-gradient(to bottom,rgba(4,1,9,.55) 0%,rgba(4,1,9,0) 16%)}
+  .stApp:has(.st-key-hero) .stage-hero video{object-position:50% 12%}
+}
+.st-key-nav_menu [data-testid="stPopover"] button{width:max-content!important;min-width:0!important;padding:.4rem .7rem!important;gap:.35rem!important}
+
+/* shared-language highlights (exact TF-IDF contributors) */
+.kwline{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.7rem 0 .2rem}
+.kwlab{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-65);margin-right:.3rem}
+mark.kw{background:var(--tint);color:var(--ink);border-bottom:2px solid var(--emph);padding:.05rem .4rem;border-radius:3px;font-size:.78rem;font-weight:500}
+
+/* Library "saved only" switch: visible track in both themes (found by the contrast audit) */
+.st-key-lib_saved_only label>div:first-of-type{border:1.5px solid var(--ctl)!important;background:transparent!important}
+.st-key-lib_saved_only label>div:first-of-type>div{background:var(--ink)!important}
+.st-key-lib_saved_only label:has(input:checked)>div:first-of-type{background:var(--ink)!important}
+.st-key-lib_saved_only label:has(input:checked)>div:first-of-type>div{background:var(--bg)!important}
+.st-key-lib_saved_only label:has(input:focus-visible)>div:first-of-type{outline:2px solid var(--focus);outline-offset:2px}
+/* character counter under the phrase box */
+.st-key-d_text [data-testid="InputInstructions"],.st-key-d_text [data-testid="InputInstructions"] *{color:var(--ink-65)!important}
+
+/* ================= unified authentication page (full-viewport video + centred glass card) ================= */
+.stApp:has(.st-key-auth_card) .st-key-hero{min-height:100svh;padding-bottom:1rem}
+.stApp:has(.st-key-auth_card) .stage-hero .scrim{background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(4,1,9,.2) 0%,rgba(4,1,9,.55) 100%),linear-gradient(to bottom,rgba(4,1,9,.62) 0%,rgba(4,1,9,.3) 30%,rgba(4,1,9,.5) 100%)}
+.stApp:has(.st-key-auth_card) .stage-hero video{object-position:50% 40%}
+.st-key-auth_wrap{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center;padding:1.2rem 0 .6rem}
+.st-key-auth_wrap>[data-testid="stLayoutWrapper"],.st-key-auth_wrap>[data-testid="stElementContainer"]{width:100%;display:flex;justify-content:center}
+.st-key-auth_card{--a1:rgba(104,18,56,.82);--a2:rgba(41,16,85,.82);--aline:rgba(147,63,101,.9);
+  width:min(27.5rem,100%)!important;max-width:27.5rem;margin:0 auto;padding:1.5rem 1.7rem 1.3rem;border-radius:18px;color:var(--g);
+  border:1px solid rgba(var(--gr),.55);background:linear-gradient(145deg,rgba(4,1,9,.74) 0%,rgba(4,1,9,.8) 100%);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:0 1px 0 rgba(var(--gr),.18) inset,0 24px 60px -18px rgba(4,1,9,.75)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.st-key-auth_card{background:rgba(4,1,9,.82)}}
+
+.st-key-auth_card .eyebrow{color:rgba(var(--gr),.8);margin-bottom:.7rem;font-size:.66rem}
+.st-key-auth_card .eyebrow::before{background:var(--aline)}
+.auth-title{font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 96;font-size:clamp(1.7rem,3.3vw,2.2rem);line-height:1.05;letter-spacing:-.03em;color:var(--g);margin:0 0 .5rem;text-shadow:0 1px 18px rgba(4,1,9,.5)}
+.auth-title em{font-style:italic;font-weight:300;background:linear-gradient(transparent 82%,var(--aline) 82%,var(--aline) 92%,transparent 92%);padding:0 .08em}
+.auth-sub{font-size:.92rem;line-height:1.55;color:rgba(var(--gr),.9);margin:0 0 1.1rem}
+.auth-fine{font-size:.76rem;line-height:1.5;color:rgba(var(--gr),.8);margin:.2rem 0 .3rem}
+/* the two-way switch */
+.st-key-auth_tabs{display:flex!important;gap:.3rem!important;padding:.25rem;margin:0 0 1.2rem;border-radius:12px;border:1px solid rgba(var(--gr),.55);background:rgba(4,1,9,.5)}
+.st-key-auth_tabs [data-testid="stElementContainer"]{flex:1 1 0;width:auto!important}
+.st-key-auth_tabs button{width:100%;min-height:2.35rem;border-radius:9px!important;border:1px solid rgba(var(--gr),.7)!important;background:transparent!important;color:var(--g)!important;transition:background .25s,border-color .25s}
+.st-key-auth_tabs button p{color:inherit!important;font-weight:600;font-size:.88rem}
+.st-key-auth_tabs button:hover{background:rgba(var(--gr),.1)!important}
+.st-key-auth_tabs button[kind="primary"]{background:linear-gradient(135deg,var(--a1),var(--a2))!important;border-color:var(--g)!important;color:var(--g)!important}
+/* fields */
+.st-key-auth_card label p,.st-key-auth_card [data-testid="stWidgetLabel"] p{font-family:'IBM Plex Mono',monospace!important;font-size:.64rem!important;letter-spacing:.14em;text-transform:uppercase;color:rgba(var(--gr),.9)!important}
+.st-key-auth_card [data-testid="stTextInputRootElement"]{background:rgba(4,1,9,.94)!important;border:1px solid rgb(var(--gr))!important;border-radius:10px!important;box-shadow:0 0 0 1px rgba(4,1,9,.5);transition:border-color .2s,box-shadow .2s}
+.st-key-auth_card [data-testid="stTextInputRootElement"]:hover{border-color:rgb(var(--gr))!important}
+.st-key-auth_card [data-testid="stTextInputRootElement"]:focus-within{border-color:var(--g)!important;box-shadow:0 0 0 3px var(--aline)!important}
+.st-key-auth_card input{color:var(--g)!important;-webkit-text-fill-color:var(--g)!important;caret-color:var(--g)}
+.st-key-auth_card input::placeholder{color:rgba(var(--gr),.62)!important;-webkit-text-fill-color:rgba(var(--gr),.62)!important}
+.st-key-auth_card [data-testid="stTextInputRootElement"] button{color:var(--g)!important;background:transparent!important}
+.st-key-auth_card [data-testid="stTextInputRootElement"] svg{fill:var(--g)!important;color:var(--g)!important}
+.st-key-auth_card [data-testid="stForm"]{border:none!important;padding:0!important;background:transparent!important}
+.st-key-auth_card [data-testid="stCheckbox"] p{color:rgba(var(--gr),.92)!important;font-size:.84rem!important;text-transform:none!important;letter-spacing:0!important;font-family:'Plus Jakarta Sans',sans-serif!important}
+/* primary action: a palette-filled glass button */
+.st-key-auth_card [data-testid="stFormSubmitButton"] button{min-height:2.7rem;border-radius:11px!important;background:linear-gradient(135deg,var(--a1),var(--a2))!important;border:1px solid rgba(var(--gr),.85)!important;color:var(--g)!important;
+  box-shadow:0 1px 0 rgba(var(--gr),.22) inset,0 10px 24px -12px rgba(4,1,9,.8);transition:transform .25s,box-shadow .25s,border-color .25s}
+.st-key-auth_card [data-testid="stFormSubmitButton"] button p{color:var(--g)!important;font-weight:600}
+.st-key-auth_card [data-testid="stFormSubmitButton"] button:hover{transform:translateY(-1px);border-color:var(--g)!important}
+.st-key-auth_card [data-testid="stFormSubmitButton"] button:active{transform:translateY(0)}
+.st-key-auth_card [data-testid="stFormSubmitButton"] button:focus-visible,.st-key-auth_card button:focus-visible,.st-key-auth_card a:focus-visible{outline:2px solid var(--g)!important;outline-offset:3px!important}
+/* secondary actions look like quiet links */
+.st-key-auth_links{display:flex!important;flex-wrap:wrap;justify-content:space-between;gap:.2rem .9rem!important;margin-top:.7rem}
+.st-key-auth_links [data-testid="stElementContainer"]{width:auto!important}
+.st-key-auth_links button{background:transparent!important;border:none!important;padding:.25rem 0!important;min-height:0!important;color:var(--g)!important;text-decoration:underline;text-decoration-color:var(--aline);text-underline-offset:4px;text-decoration-thickness:2px}
+.st-key-auth_links button p{color:var(--g)!important;font-size:.84rem;font-weight:500}
+.st-key-auth_links button:hover{text-decoration-color:var(--g)}
+.st-key-auth_card [data-testid="stPageLink"] a{color:var(--g)!important;border:1px solid rgba(var(--gr),.4);border-radius:10px;padding:.55rem .9rem;margin-top:.5rem;background:rgba(var(--gr),.08)}
+.st-key-auth_card [data-testid="stPageLink"] p{color:var(--g)!important}
+/* validation and status */
+.auth-msg{border-radius:10px;padding:.65rem .85rem;margin:0 0 .9rem;font-size:.86rem;line-height:1.45;color:var(--g);border:1px solid rgba(var(--gr),.35);border-left-width:4px}
+.auth-msg.err{background:rgba(104,18,56,.62);border-left-color:#933f65}
+.auth-msg.ok{background:rgba(41,16,85,.66);border-left-color:#5a3e89}
+.auth-msg ul{margin:0;padding-left:1.1rem}
+/* subtle transition between views (replays because each view is a new keyed container) */
+[class*="st-key-auth_view_"]{animation:authIn .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes authIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[class*="st-key-auth_view_"]{animation:none}.st-key-auth_card [data-testid="stFormSubmitButton"] button{transition:none}}
+@media (max-width:480px){.st-key-auth_card{padding:1.2rem 1.15rem 1.05rem;border-radius:16px}.st-key-auth_wrap{padding:.6rem 0}}
+@media (max-height:760px){.st-key-auth_card{padding:1.1rem 1.5rem 1rem}.auth-sub{margin-bottom:.8rem}.st-key-auth_tabs{margin-bottom:.8rem}}
+
+.st-key-auth_card .st-key-auth_tabs button p{color:var(--g)!important}
+.st-key-auth_card .st-key-auth_tabs button{color:var(--g)!important}
+.stApp:has(.st-key-auth_card) .stage-hero .scrim{background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(4,1,9,.05) 0%,rgba(4,1,9,.4) 100%),linear-gradient(to bottom,rgba(4,1,9,.5) 0%,rgba(4,1,9,.12) 28%,rgba(4,1,9,.3) 100%)}
+/* make the wrapper that holds the card fill the space between header and footer so the card is truly centred */
+.st-key-hero>[data-testid="stLayoutWrapper"]:has(.st-key-auth_wrap),.st-key-hero>[data-testid="stElementContainer"]:has(.st-key-auth_wrap){flex:1 1 auto!important;display:flex!important;flex-direction:column!important;width:100%}
+.st-key-auth_wrap{flex:1 1 auto!important;width:100%}
+
+.st-key-auth_card [data-testid="stCheckbox"] svg,.st-key-auth_card [data-testid="stCheckbox"] svg *{stroke:var(--g)!important}
+.st-key-auth_card [data-testid="stCheckbox"] label>div:first-of-type{border:1px solid rgba(var(--gr),.85)!important}
+.auth-msg{border-color:rgba(var(--gr),.7)!important}
+.auth-sub,.auth-fine{color:var(--g)}
+.st-key-auth_card .st-key-auth_tabs button[kind="secondary"],.st-key-auth_card .st-key-auth_tabs button[data-testid="stBaseButton-secondary"]{border-color:rgba(var(--gr),.7)!important;color:var(--g)!important;background:transparent!important}
+.st-key-auth_card .st-key-auth_links button[data-testid="stBaseButton-secondary"],.st-key-auth_card .st-key-auth_links button[kind="secondary"]{border:0!important;border-color:transparent!important;background:transparent!important;color:var(--g)!important;box-shadow:none!important}
+.st-key-auth_card .st-key-auth_tabs button[data-testid="stBaseButton-primary"]{border:1px solid var(--g)!important;color:var(--g)!important;background:linear-gradient(135deg,var(--a1),var(--a2))!important}
+@media (max-height:740px){.st-key-auth_card{padding:.9rem 1.4rem .8rem}.auth-title{font-size:1.55rem;margin-bottom:.3rem}.auth-sub{font-size:.86rem;margin-bottom:.6rem}.auth-fine{font-size:.72rem;margin:0}.st-key-auth_tabs{margin-bottom:.6rem}.st-key-auth_card .eyebrow{margin-bottom:.4rem}.st-key-auth_links{margin-top:.3rem}}
+/* compact the card on laptop-height screens so even the 4-field Create account view fits without scrolling */
+@media (max-height:900px){
+.st-key-auth_card [data-testid="stVerticalBlock"],.st-key-auth_card [data-testid="stForm"] [data-testid="stVerticalBlock"]{gap:.4rem!important}
+.st-key-auth_card [data-testid="stTextInputRootElement"]{min-height:2.35rem}
+.st-key-auth_card [data-testid="stTextInputRootElement"] input{padding-top:.3rem;padding-bottom:.3rem}
+.st-key-auth_card .eyebrow{display:none}
+.auth-title{margin-bottom:.25rem}.auth-sub{margin-bottom:.5rem}
+.st-key-auth_card [data-testid="stFormSubmitButton"] button{min-height:2.45rem}
+.st-key-auth_wrap{padding:.4rem 0}}
+@media (max-height:740px){.st-key-auth_card [data-testid="stWidgetLabel"]{min-height:0}.st-key-auth_card [data-testid="stWidgetLabel"] p{margin:0}.auth-fine{display:none}}
+/* selected values inside the multiselects (liked talks, all-topics search). Streamlit 1.67 marks them with data-tag, not baseweb.
+   Found by the Module 6 browser run: they rendered white text on a pale chip in the dark theme (about 1.3:1). */
+[data-testid="stMultiSelect"] [data-tag]{background:var(--primary)!important;color:var(--on-primary)!important;border:1px solid var(--ctl)!important;border-radius:6px!important}
+[data-testid="stMultiSelect"] [data-tag] span,[data-testid="stMultiSelect"] [data-tag] button,[data-testid="stMultiSelect"] [data-tag] svg{color:var(--on-primary)!important;fill:var(--on-primary)!important;background:transparent!important}
+[data-testid="stMultiSelect"] [data-tag] svg path{stroke:var(--on-primary)!important}
+/* glass: let the footage read through the card. Less opaque base, stronger blur (keeps text contrast: see the contrast audit) */
+.st-key-auth_card{background:linear-gradient(145deg,rgba(4,1,9,.58) 0%,rgba(4,1,9,.7) 100%)!important;-webkit-backdrop-filter:blur(20px) saturate(1.15)!important;backdrop-filter:blur(20px) saturate(1.15)!important}
+/* checked checkbox on the dark card: dark tick on the pale box (the earlier light tick was invisible) */
+.st-key-auth_card [data-testid="stCheckbox"] svg,.st-key-auth_card [data-testid="stCheckbox"] svg *{stroke:var(--bg)!important;color:var(--bg)!important;fill:none!important}
+
+/* browser autofill (Chrome paints inputs pale blue with dark text): keep the dark theme fill and pale ink on the auth card */
+.st-key-auth_card input:-webkit-autofill,.st-key-auth_card input:-webkit-autofill:hover,.st-key-auth_card input:-webkit-autofill:focus,.st-key-auth_card input:-webkit-autofill:active{
+  -webkit-box-shadow:0 0 0 1000px #040109 inset!important;box-shadow:0 0 0 1000px #040109 inset!important;-webkit-text-fill-color:#e3deeb!important;caret-color:#e3deeb;transition:background-color 99999s ease-in-out 0s}

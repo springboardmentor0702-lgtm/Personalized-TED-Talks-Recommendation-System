@@ -1,0 +1,4 @@
+PASS login persists across an application restart (cookie + stored session)
+PASS saved talk persists across an application restart
+PASS saved talks still in the database after restart
+SUMMARY auth2: 3/3 passed

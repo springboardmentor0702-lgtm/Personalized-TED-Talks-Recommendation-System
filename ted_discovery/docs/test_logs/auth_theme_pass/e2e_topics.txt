@@ -1,0 +1,17 @@
+2026-11-28 16:04:55.964 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:04:55.965 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:04:55.966 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:04:55.966 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:04:55.968 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:04:55.968 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:04:55.968 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:04:56.384 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+PASS topic button turns on (filled, tick)
+PASS topic button toggles off again
+PASS slider label wording
+PASS slider shows 'N talks'
+PASS Advanced settings collapsed
+PASS Advanced settings in plain language
+PASS selected topics are passed to the engine
+PASS results page names the topics
+SUMMARY topics: 8/8 passed

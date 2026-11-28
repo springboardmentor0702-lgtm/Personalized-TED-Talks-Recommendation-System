@@ -1,0 +1,17 @@
+PASS surprise lands on recommendations
+PASS surprise source card is labelled
+PASS shared-language highlights rendered
+PASS source talk excluded from list
+PASS no duplicate recommendations
+PASS score not presented as probability
+PASS More like this after surprise swaps source
+PASS Back button available
+PASS saved-only toggle present
+PASS insights mentions TF-IDF
+PASS insights mentions Cosine similarity
+PASS insights mentions Tags fallback
+PASS insights mentions Popularity baseline
+PASS insights mentions Offline evaluation caveat
+PASS insights mentions NDCG@10
+PASS insights mentions Hit rate
+SUMMARY polish: 16/16 passed

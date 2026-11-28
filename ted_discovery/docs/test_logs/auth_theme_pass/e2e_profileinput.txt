@@ -1,0 +1,15 @@
+2026-11-28 16:06:22.017 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:06:22.018 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:06:22.019 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:06:22.019 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:06:22.021 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:06:22.021 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:06:22.021 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-28 16:06:22.465 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+PASS logged out: Discover points to logging in, no saved-talks button
+PASS logged in, nothing saved: explains how to build a profile
+PASS logged in with saved talks: 'Use my saved talks (2 of 2)' appears
+PASS clicking it fills the liked talks with exactly the saved talks
+PASS recommendations from the profile equal the engine's results for those talks
+PASS saved talks are not recommended back
+SUMMARY profileinput: 6/6 passed

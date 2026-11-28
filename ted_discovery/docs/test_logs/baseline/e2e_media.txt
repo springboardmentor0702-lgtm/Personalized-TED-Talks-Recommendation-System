@@ -1,0 +1,27 @@
+PASS video assignment home -> doorway
+PASS video assignment discover -> cliff
+PASS video assignment library -> atrium
+PASS video assignment insights -> moss
+PASS video assignment about -> lotus
+PASS video assignment help -> islands
+PASS video assignment login -> doorway
+PASS video assignment privacy -> islands
+PASS video assignment terms -> islands
+PASS all six videos are used somewhere
+PASS no broken paths (4xx/5xx) while visiting every page
+PASS header video loads and plays
+PASS lazy band video has no source before it is near the viewport
+PASS playback advances
+PASS videos are muted and have no audio track
+PASS off-screen header video is paused after scrolling away
+PASS band video loads and plays once scrolled into view
+PASS never more than one video playing at once
+PASS reduced motion: video hidden, never loaded, poster shown
+PASS poster fallback when the clip cannot load
+PASS doorway.mp4 has no audio stream
+PASS cliff.mp4 has no audio stream
+PASS lotus.mp4 has no audio stream
+PASS atrium.mp4 has no audio stream
+PASS moss.mp4 has no audio stream
+PASS islands.mp4 has no audio stream
+SUMMARY media: 26/26 passed

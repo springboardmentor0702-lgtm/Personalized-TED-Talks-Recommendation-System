@@ -1,0 +1,112 @@
+CURIO final verification, including the 2026-11-28 theme-aware authentication pass
+Linux sandbox, Streamlit 1.67, Chromium via Playwright. WINDOWS WAS NOT TESTED. No server deployment was tested. Raw logs: docs/test_logs/.
+
+LATEST RUN (after the auth theming change; every number was produced by commands run in this pass)
+  CURIO unit tests (python -m pytest tests):               64 passed   (includes 6 new tests in tests/test_auth_theme.py)
+  Original project tests (cd project && pytest tests):     26 passed
+  Browser end-to-end (scripts/e2e_curio.py <part>):
+    topics 8/8 | mlt 23/23 | polish 16/16 | profileinput 6/6 | m6 22/22 | chips 4/4 | theme 21/21
+    auth 17/17 | auth2 3/3 (server restart) | auth3 58/58 (reset flow) | auth3b 3/3 (no-SMTP server) | media 26/26
+    auththeme 116/116 (NEW: Login / Create account / Forgot / Reset in light and dark, all four OS x app theme combinations)
+  Contrast + palette audit of the Login and Create-account pages (+ forgot, reset, error and hover states), 4 combinations: 36 states, 846 text nodes, 280 controls, 112 focus stops, 1338 colours: 0 failures.
+  Auth screenshots: 24 images (4 views x light/dark x desktop/tablet/mobile) in screenshots/.
+
+WHAT THE auththeme TEST PROVES
+  Dark: heading, labels and input text are the pale palette ink, page mean luminance < 90, card < 70, input fill near-black, input text >= 7:1.
+  Light: heading/labels/input text are the ink #181320, page > 150, card > 190, input fill is paper rgba(249,246,254,.96) (not white or blue), input text >= 7:1, primary button label pale on the purple gradient.
+  Light and dark differ by > 80 luminance points on every view. The eye icon reveals and hides the password in both themes. The theme toggle on the auth page itself switches it.
+  Chrome autofill: the :autofill state was FORCED through DevTools (CSS.forcePseudoState) and the computed fill/text colours checked. A real Chrome autofill popup with saved credentials was NOT exercised.
+
+SUPERSEDED TEST
+  e2e `authdark` asserted "auth is always dark" under the earlier brief. The newer brief replaced that rule, so `authdark` is intentionally no longer run and would fail by design; `auththeme` replaces it.
+
+NOT RE-RUN IN THE AUTH PASS (unchanged files, last verified in the earlier pass below)
+  Contrast audit of the non-auth pages, ranking parity, perf, video readability and the non-auth screenshots. Files outside the auth page were not modified (see CHANGES.md).
+
+------------------------------------------------------------------------------------------------
+EARLIER PASS (controlled-improvement pass, 2026-11-27)
+CURIO final verification
+Linux sandbox, Python 3.13, Streamlit 1.67, Chromium via Playwright. WINDOWS WAS NOT TESTED. No server deployment was tested.
+Date: 2026-11-27. Every number below comes from commands executed in this pass; raw logs are in docs/test_logs/.
+
+UNIT / REGRESSION
+  original project:  python -m pytest tests            -> 26 passed (baseline 26 passed)
+  CURIO unit tests:  python -m pytest tests            -> 58 passed (baseline 49 passed; 9 new)
+
+RANKING PARITY (speed optimisation)
+  100 queries (liked talk, two liked talks, tags, phrase, all three) run on the pre-optimisation baseline build and on this build:
+  identical talk ids, identical scores, identical shared-keyword lists. Explanation text differs only in WHICH 3 of several shared topics are named;
+  that wording also varies between two runs of the baseline itself (the original explain_match takes list(set)[:3]), so it is pre-existing and was left alone.
+
+BROWSER END-TO-END (real engine, real browser; scripts/e2e_curio.py <part>)   baseline -> final
+  topics 8/8 -> 8/8        mlt 23/23 (baseline needed a harness fix) -> 23/23     polish 16/16 -> 16/16
+  auth 17/17 -> 17/17      auth2 3/3 -> 3/3 (restart persistence)                 auth3 58/58 -> 58/58 (reset flow)
+  auth3b 3/3 (no-SMTP server, run in an earlier pass of this session; not part of the last run script)
+  media 26/26 -> 26/26     authdark 46/68 -> 68/68      theme n/a -> 21/21      chips 2/4 -> 4/4
+  profileinput n/a -> 6/6  m6 (Module 6 evidence, 22 checks) n/a -> 22/22
+
+CONTRAST + PALETTE AUDIT (scripts/contrast_audit.py, pixel based, desktop 1440, 25 states per combination, run one combination at a time)
+  dark-dark 0 failures | dark-light 0 | light-dark 0 | light-light 0   (OS-theme first, app-theme second)
+  Per combination: about 1775 text nodes, 296 controls, 136-146 keyboard focus stops, 1600+ computed colours checked against the 10 supplied palette colours.
+  HONEST NOTES
+  * In the full pipeline run two audits were run in parallel with a screenshot job under heavy CPU load; there the reset-view password field edge measured 2.04:1 (need 3:1)
+    in one combination. The same combination alone gave 0 failures, as did three further login-page audits of all four combinations. After that run the field was made
+    near-opaque with an opaque border (regression test added). The sequential results above were obtained after that change.
+  * Defects the audit found and that were fixed: Save-talk focus ring flagged (a card divider hairline fooled the audit's reference sample; the tooltip on the button was also removed);
+    the audit had been testing the light theme for Discover/Recommendations/Profile after a login view (fresh session). It now re-applies the requested theme.
+  * Selected multiselect chips cannot be exercised by the pixel audit; they are covered by e2e `chips`.
+  * Audits sample one video frame per state; the per-clip script covers 12 frames per video.
+
+VIDEO TEXT READABILITY (scripts/video_readability.py): lowest worst-case contrast over all six clips 5.81:1 (doorway), all OK.
+
+PERFORMANCE (scripts/perf_check.py, engine layer, 12 runs)
+  baseline: liked talk 216 ms, tags 2 ms, phrase 282 ms, all three 354 ms, peak RSS 272 MB
+  final:    liked talk 2.6-3.0 ms, tags 1.7-2.1 ms, phrase 30-39 ms, all three 39-41 ms, peak RSS 279-287 MB (two runs); load about 1 s
+
+SCREENSHOTS (scripts/shoot_all.py, final run: 84 images, completed with no error)
+  screenshots/: 11 app pages plus the Login, Create account, Forgot and Reset views, each in light and dark app theme at desktop, tablet and mobile.
+  (Superseded: the auth views now follow the app theme; see the latest run above.)
+  screenshots/module6/: real example recommendations (liked talk, tags, phrase) at desktop, tablet and mobile.
+
+NOT TESTED. No server deployment was tested.
+Date: 2026-11-27. Every number below comes from commands executed in this pass; raw logs are in docs/test_logs/.
+
+UNIT / REGRESSION
+  original project:  python -m pytest tests            -> 26 passed (baseline 26 passed)
+  CURIO unit tests:  python -m pytest tests            -> 58 passed (baseline 49 passed; 9 new)
+
+RANKING PARITY (speed optimisation)
+  100 queries (liked talk, two liked talks, tags, phrase, all three) run on the pre-optimisation baseline build and on this build:
+  identical talk ids, identical scores, identical shared-keyword lists. Explanation text differs only in WHICH 3 of several shared topics are named;
+  that wording also varies between two runs of the baseline itself (the original explain_match takes list(set)[:3]), so it is pre-existing and was left alone.
+
+BROWSER END-TO-END (real engine, real browser; scripts/e2e_curio.py <part>)   baseline -> final
+  topics 8/8 -> 8/8        mlt 23/23 (baseline needed a harness fix) -> 23/23     polish 16/16 -> 16/16
+  auth 17/17 -> 17/17      auth2 3/3 -> 3/3 (restart persistence)                 auth3 58/58 -> 58/58 (reset flow)
+  auth3b 3/3 (no-SMTP server, run in an earlier pass of this session; not part of the last run script)
+  media 26/26 -> 26/26     authdark 46/68 -> 68/68      theme n/a -> 21/21      chips 2/4 -> 4/4
+  profileinput n/a -> 6/6  m6 (Module 6 evidence, 22 checks) n/a -> 22/22
+
+CONTRAST + PALETTE AUDIT (scripts/contrast_audit.py, pixel based, desktop 1440, 25 states per combination, run one combination at a time)
+  dark-dark 0 failures | dark-light 0 | light-dark 0 | light-light 0   (OS-theme first, app-theme second)
+  Per combination: about 1775 text nodes, 296 controls, 136-146 keyboard focus stops, 1600+ computed colours checked against the 10 supplied palette colours.
+  HONEST NOTES
+  * In the full pipeline run two audits were run in parallel with a screenshot job under heavy CPU load; there the reset-view password field edge measured 2.04:1 (need 3:1)
+    in one combination. The same combination alone gave 0 failures, as did three further login-page audits of all four combinations. After that run the field was made
+    near-opaque with an opaque border (regression test added). The sequential results above were obtained after that change.
+  * Defects the audit found and that were fixed: Save-talk focus ring flagged (a card divider hairline fooled the audit's reference sample; the tooltip on the button was also removed);
+    the audit had been testing the light theme for Discover/Recommendations/Profile after a login view (fresh session). It now re-applies the requested theme.
+  * Selected multiselect chips cannot be exercised by the pixel audit; they are covered by e2e `chips`.
+  * Audits sample one video frame per state; the per-clip script covers 12 frames per video.
+
+VIDEO TEXT READABILITY (scripts/video_readability.py): lowest worst-case contrast over all six clips 5.81:1 (doorway), all OK.
+
+PERFORMANCE (scripts/perf_check.py, engine layer, 12 runs)
+  baseline: liked talk 216 ms, tags 2 ms, phrase 282 ms, all three 354 ms, peak RSS 272 MB
+  final:    liked talk 2.6-3.0 ms, tags 1.7-2.1 ms, phrase 30-39 ms, all three 39-41 ms, peak RSS 279-287 MB (two runs); load about 1 s
+
+SCREENSHOTS (scripts/shoot_all.py): screenshots/ has 12 pages x light/dark x desktop/tablet (dark mobile not captured), light mobile, plus login, create account, forgot and reset
+  (always dark); screenshots/module6/ has real example recommendations at desktop, tablet and mobile.
+
+NOT TESTED / UNVERIFIED
+  Windows launch; real server deployment; real SMTP provider (only an in-process SMTP sink); whether TED URLs still resolve; screen readers; real phones/tablets; independent security review.

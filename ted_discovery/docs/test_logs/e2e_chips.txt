@@ -1,0 +1,5 @@
+PASS [OS light, app light] selected liked-talk chip text contrast >= 4.5:1
+PASS [OS light, app dark] selected liked-talk chip text contrast >= 4.5:1
+PASS [OS dark, app light] selected liked-talk chip text contrast >= 4.5:1
+PASS [OS dark, app dark] selected liked-talk chip text contrast >= 4.5:1
+SUMMARY chips: 4/4 passed

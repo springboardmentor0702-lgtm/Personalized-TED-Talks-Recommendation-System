@@ -1,0 +1,2 @@
+{'states': 50, 'texts': 3550, 'controls': 592, 'focus': 282, 'palette': 3217} FAILURES: 1
+{"kind": "control", "label": "dark-dark:reset-error[#040109]", "ratio": 2.04, "need": 3.0, "tag": "DIV", "key": "st-key-rp_pw stTextInputRootElement", "border": "rgb(227, 222, 235)", "bg": "rgba(4, 1, 9, 0.94)"}

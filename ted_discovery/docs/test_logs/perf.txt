@@ -1,0 +1,6 @@
+import modules: 0.53s   load store (data + matrices + vectorizers): 1.06s
+liked talk median    3.0 ms   max   35.9 ms  (12 runs; first run includes warm-up)
+tags       median    2.1 ms   max    9.5 ms  (12 runs; first run includes warm-up)
+phrase     median   38.6 ms   max   50.3 ms  (12 runs; first run includes warm-up)
+all three  median   41.3 ms   max   45.5 ms  (12 runs; first run includes warm-up)
+peak RSS: 279 MB

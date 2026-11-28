@@ -1,0 +1,59 @@
+PASS [laptop 1366x768] video stage covers the full viewport
+PASS [laptop 1366x768] card horizontally centred
+PASS [laptop 1366x768] card sits in the visual centre (below header, within 14% of the middle)
+PASS [laptop 1366x768] whole card fits the viewport
+PASS [laptop 1366x768] no horizontal scroll, side margin >= 16px
+PASS [laptop 1280x720] video stage covers the full viewport
+PASS [laptop 1280x720] card horizontally centred
+PASS [laptop 1280x720] card sits in the visual centre (below header, within 14% of the middle)
+PASS [laptop 1280x720] whole card fits the viewport
+PASS [laptop 1280x720] no horizontal scroll, side margin >= 16px
+PASS [desktop 1440x900] video stage covers the full viewport
+PASS [desktop 1440x900] card horizontally centred
+PASS [desktop 1440x900] card sits in the visual centre (below header, within 14% of the middle)
+PASS [desktop 1440x900] whole card fits the viewport
+PASS [desktop 1440x900] no horizontal scroll, side margin >= 16px
+PASS [tablet 768x1024] video stage covers the full viewport
+PASS [tablet 768x1024] card horizontally centred
+PASS [tablet 768x1024] card sits in the visual centre (below header, within 14% of the middle)
+PASS [tablet 768x1024] whole card fits the viewport
+PASS [tablet 768x1024] no horizontal scroll, side margin >= 16px
+PASS [mobile 390x844] video stage covers the full viewport
+PASS [mobile 390x844] card horizontally centred
+PASS [mobile 390x844] card sits in the visual centre (below header, within 14% of the middle)
+PASS [mobile 390x844] whole card fits the viewport
+PASS [mobile 390x844] no horizontal scroll, side margin >= 16px
+PASS single authentication destination in the header nav
+PASS no separate Sign up link anywhere on the page
+PASS login is the default view
+PASS switching to Create account stays on the same page
+PASS switching back to Log in works
+PASS show/hide password control works
+PASS login with empty fields shows custom messages
+PASS signup: all missing fields listed
+PASS signup: invalid email rejected
+PASS signup: weak password rejected
+PASS signup: password mismatch rejected
+PASS signup success logs in and opens Profile
+PASS signup: duplicate account rejected
+PASS keyboard-only login works (Tab, Enter)
+PASS remember me off: browser-session cookie (no expiry)
+PASS forgot view opens in the same page
+PASS forgot: empty email rejected
+PASS forgot: unknown email gets a reply and no link is created
+PASS forgot: reply is identical for registered and unknown emails (no enumeration)
+PASS forgot: dev mode says plainly that no email is sent
+PASS forgot: exactly one reset link written for the real account
+PASS reset token is not stored in plain text
+PASS reset link opens the reset view
+PASS reset: weak password rejected and link stays usable
+PASS reset success returns to log in with a confirmation
+PASS reset: token consumed in the database
+PASS old password no longer works
+PASS new password works
+PASS reset link cannot be reused
+PASS expired link offers a new request in the same page
+PASS expired link is rejected
+PASS garbage token is rejected
+PASS reduced motion: no view transition animation
+SUMMARY auth3: 58/58 passed

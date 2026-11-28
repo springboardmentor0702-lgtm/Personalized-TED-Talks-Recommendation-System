@@ -1,0 +1,31 @@
+2026-11-27 16:40:59.309 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:40:59.310 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:40:59.310 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:40:59.310 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:40:59.311 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:40:59.312 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:40:59.312 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:40:59.572 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+PASS A liked talk: UI results equal the engine's results for that talk
+PASS A liked talk: the liked talk itself is not recommended
+PASS A liked talk: every card shows title, speaker, description, tags and a link
+PASS A liked talk: each link equals the dataset's TED URL, opens in a new tab safely
+PASS A liked talk: every card has a 'Why this talk' explanation
+PASS B changing the liked talk changes the results
+PASS C one tag: UI results equal the engine's tag results
+PASS C adding a second tag changes the results and equals the engine
+PASS C tags: every card shows title, speaker, description, tags and a link
+PASS C tags: each link equals the dataset's TED URL, opens in a new tab safely
+PASS C tags: every card has a 'Why this talk' explanation
+PASS D natural-language phrase: UI results equal the engine's phrase results
+PASS D phrase: every card shows title, speaker, description, tags and a link
+PASS D phrase: each link equals the dataset's TED URL, opens in a new tab safely
+PASS D phrase: every card has a 'Why this talk' explanation
+PASS E count control: asking for 3 shows exactly 3 recommendations
+PASS E count control: asking for 8 shows exactly 8 recommendations
+PASS E count control: asking for 15 shows exactly 15 recommendations
+PASS F liked talk + tag + phrase together: UI equals the engine's blended list
+PASS G desktop 1440px: recommendations render, no horizontal scroll, no clipped card
+PASS G tablet 768px: recommendations render, no horizontal scroll, no clipped card
+PASS G mobile 390px: recommendations render, no horizontal scroll, no clipped card
+SUMMARY m6: 22/22 passed

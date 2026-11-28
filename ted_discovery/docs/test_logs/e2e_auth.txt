@@ -1,0 +1,18 @@
+PASS registration logs the user in and opens Profile
+PASS password is hashed in the database
+PASS cookie curio_session is set
+PASS duplicate email rejected (case-insensitive)
+PASS weak password rejected
+PASS invalid login rejected
+PASS valid login works
+PASS session restored from cookie in a fresh tab (refresh persistence)
+PASS saved talk shows as saved after refresh
+PASS saved talk stored in database for that user
+PASS second user has none of the first user's saved talks
+PASS logout returns to logged-out state
+PASS after logout + refresh still logged out
+PASS lockout after 5 failures (even correct password refused)
+PASS revoked session is logged out on next load
+PASS account deletion needs the right password
+PASS account deleted with correct password; user, sessions and saved talks gone
+SUMMARY auth: 17/17 passed

@@ -1,0 +1,55 @@
+/* ===== Authentication in LIGHT mode (Login, Create account, Forgot, Reset). Loaded by pages/login.py only when the app theme is light.
+   Palette only: ink #181320, paper #f9f6fe, #5a3e89, #86266b, #933f65. Every rule is scoped to the auth page. ===== */
+.stApp:has(.st-key-auth_card) .st-key-hero{--g:#181320;--gr:24,19,32}   /* the hero sets --g from the glass ink (pale); on the pale wash it must be ink */
+/* scrim: a pale wash so the footage stays visible but the page reads as light */
+.stApp:has(.st-key-auth_card) .stage-hero .scrim{background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(249,246,254,.28) 0%,rgba(249,246,254,.62) 100%),linear-gradient(to bottom,rgba(249,246,254,.7) 0%,rgba(249,246,254,.35) 30%,rgba(249,246,254,.6) 100%)!important}
+/* card: pale translucent glass */
+.stApp:has(.st-key-auth_card) .st-key-auth_card{--a1:rgba(90,62,137,.96);--a2:rgba(134,38,107,.96);--aline:rgba(134,38,107,.5);
+  background:linear-gradient(145deg,rgba(249,246,254,.8) 0%,rgba(249,246,254,.68) 100%)!important;border:1px solid rgba(90,62,137,.5)!important;
+  box-shadow:0 1px 0 rgba(249,246,254,.8) inset,0 24px 60px -20px rgba(24,19,32,.4)!important;color:#181320}
+.stApp:has(.st-key-auth_card) .auth-title{text-shadow:none}
+.stApp:has(.st-key-auth_card) .st-key-auth_card .eyebrow{color:#181320}
+/* tabs */
+.stApp:has(.st-key-auth_card) .st-key-auth_tabs{background:rgba(249,246,254,.6)!important;border-color:rgba(90,62,137,.5)!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card .st-key-auth_tabs button[data-testid="stBaseButton-secondary"],
+.stApp:has(.st-key-auth_card) .st-key-auth_card .st-key-auth_tabs button[kind="secondary"]{border-color:#5a3e89!important;color:#181320!important;background:transparent!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card .st-key-auth_tabs button[data-testid="stBaseButton-secondary"] p{color:#181320!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_tabs button:hover{background:rgba(90,62,137,.12)!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card .st-key-auth_tabs button[data-testid="stBaseButton-primary"]{border:1px solid #5a3e89!important;background:linear-gradient(135deg,var(--a1),var(--a2))!important;color:#f9f6fe!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card .st-key-auth_tabs button[data-testid="stBaseButton-primary"] p{color:#f9f6fe!important}
+/* inputs: paper fill, ink text */
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stTextInputRootElement"]{background:rgba(249,246,254,.96)!important;border:1px solid #5a3e89!important;box-shadow:none}
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stTextInputRootElement"]:hover{border-color:#86266b!important;box-shadow:0 0 0 2px rgba(134,38,107,.18)!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stTextInputRootElement"]:focus-within{border-color:#5a3e89!important;box-shadow:0 0 0 3px rgba(90,62,137,.45)!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card input{color:#181320!important;-webkit-text-fill-color:#181320!important;caret-color:#181320}
+.stApp:has(.st-key-auth_card) .st-key-auth_card input::placeholder{color:rgba(24,19,32,.66)!important;-webkit-text-fill-color:rgba(24,19,32,.66)!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stTextInputRootElement"] button,
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stTextInputRootElement"] svg{color:#181320!important;fill:#181320!important;background:transparent!important}
+/* checkbox */
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stCheckbox"] label>div:first-of-type{border:1px solid #5a3e89!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stCheckbox"] svg,
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stCheckbox"] svg *{stroke:#f9f6fe!important;color:#f9f6fe!important;fill:none!important}
+/* submit: same gradient as dark, pale label */
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stFormSubmitButton"] button{background:linear-gradient(135deg,var(--a1),var(--a2))!important;border:1px solid #5a3e89!important;box-shadow:0 8px 20px -10px rgba(24,19,32,.5)}
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stFormSubmitButton"] button p{color:#f9f6fe!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stFormSubmitButton"] button:hover{border-color:#181320!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stFormSubmitButton"] button:focus-visible,
+.stApp:has(.st-key-auth_card) .st-key-auth_card button:focus-visible,.stApp:has(.st-key-auth_card) .st-key-auth_card a:focus-visible{outline:2px solid #181320!important}
+/* text links */
+.stApp:has(.st-key-auth_card) .st-key-auth_links button,.stApp:has(.st-key-auth_card) .st-key-auth_links button p{color:#181320!important}
+.stApp:has(.st-key-auth_card) .st-key-auth_card [data-testid="stPageLink"] a{background:rgba(90,62,137,.08);border-color:rgba(90,62,137,.45)}
+/* messages */
+.stApp:has(.st-key-auth_card) .auth-msg{color:#181320;border-color:rgba(90,62,137,.55)!important}
+.stApp:has(.st-key-auth_card) .auth-msg.err{background:rgba(147,63,101,.18);border-left-color:#933f65}
+.stApp:has(.st-key-auth_card) .auth-msg.ok{background:rgba(90,62,137,.16);border-left-color:#5a3e89}
+/* header + footer sit on the pale wash, so they use ink */
+.stApp:has(.st-key-auth_card) .st-key-vhead [data-testid="stPageLink"] a,.stApp:has(.st-key-auth_card) .st-key-vhead [data-testid="stPageLink"] p,
+.stApp:has(.st-key-auth_card) .st-key-brand a,.stApp:has(.st-key-auth_card) .st-key-brand p{color:#181320!important}
+.stApp:has(.st-key-auth_card) .st-key-nav_login a{border-color:#181320!important;color:#181320!important;background:rgba(249,246,254,.6)!important}
+.stApp:has(.st-key-auth_card) .st-key-theme_toggle button{background:rgba(249,246,254,.6)!important;border-color:#181320!important}
+.stApp:has(.st-key-auth_card) .st-key-theme_toggle button p,.stApp:has(.st-key-auth_card) .st-key-nav_menu [data-testid="stPopover"] button p{color:#181320!important}
+/* browser autofill must keep the theme fill and ink text (Chrome paints a pale blue otherwise) */
+.stApp:has(.st-key-auth_card) .st-key-auth_card input:-webkit-autofill,.stApp:has(.st-key-auth_card) .st-key-auth_card input:-webkit-autofill:hover,
+.stApp:has(.st-key-auth_card) .st-key-auth_card input:-webkit-autofill:focus,.stApp:has(.st-key-auth_card) .st-key-auth_card input:-webkit-autofill:active{
+  -webkit-box-shadow:0 0 0 1000px #f9f6fe inset!important;box-shadow:0 0 0 1000px #f9f6fe inset!important;-webkit-text-fill-color:#181320!important;caret-color:#181320;transition:background-color 99999s ease-in-out 0s}
+.stApp:has(.st-key-auth_card) .st-key-hero *{text-shadow:none!important}   /* the dark-glass text glow becomes a grey smudge on the pale wash */

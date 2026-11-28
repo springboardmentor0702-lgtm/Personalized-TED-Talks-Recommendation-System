@@ -1,0 +1,4 @@
+PASS unconfigured: says email is not set up and nothing was sent
+PASS unconfigured: never claims a link was sent
+PASS unconfigured: no dev file entry created
+SUMMARY auth3b: 3/3 passed

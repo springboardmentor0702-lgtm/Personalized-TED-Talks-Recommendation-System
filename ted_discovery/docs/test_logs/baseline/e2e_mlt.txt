@@ -1,0 +1,44 @@
+2026-11-27 13:26:42.425 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 13:26:42.425 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 13:26:42.426 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 13:26:42.426 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 13:26:42.427 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 13:26:42.428 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 13:26:42.428 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 13:26:42.768 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+ERROR Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("a[href=\"library\"], a[href$=\"/library\"]").first
+    - locator resolved to <a aria-current="page" data-testid="stSidebarNavLink" href="http://localhost:8650/library" class="st-emotion-cache-mf0482 e1o1t1hb5">…</a>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is
+Traceback (most recent call last):
+  File "/home/claude/baseline_ted_discovery/scripts/e2e_curio.py", line 397, in <module>
+    globals()["part_" + part](base)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/claude/baseline_ted_discovery/scripts/e2e_curio.py", line 63, in part_mlt
+    nav(p, "/library"); p.fill('input[aria-label="Search"]', row["title"]); p.keyboard.press("Enter"); time.sleep(2.5)
+    ~~~^^^^^^^^^^^^^^^
+  File "/home/claude/baseline_ted_discovery/scripts/tools.py", line 44, in nav
+    page.locator(f'a[href="{k}"], a[href$="/{k}"]').first.click()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("a[href=\"library\"], a[href$=\"/library\"]").first
+    - locator resolved to <a aria-current="page" data-testid="stSidebarNavLink" href="http://localhost:8650/library" class="st-emotion-cache-mf0482 e1o1t1hb5">…</a>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+SUMMARY mlt: 0/1 passed

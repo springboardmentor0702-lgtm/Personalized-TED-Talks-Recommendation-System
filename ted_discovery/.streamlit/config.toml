@@ -1,0 +1,26 @@
+[server]
+enableStaticServing = true
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+# Native widgets pick these up when the OS theme matches; styles/app.css overrides them for the in-app toggle.
+[theme.light]
+primaryColor = "#5a3e89"
+backgroundColor = "#f9f6fe"
+secondaryBackgroundColor = "#f9f6fe"
+textColor = "#181320"
+font = "sans-serif"
+
+[theme.dark]
+primaryColor = "#e3deeb"
+backgroundColor = "#040109"
+secondaryBackgroundColor = "#040109"
+textColor = "#e3deeb"
+font = "sans-serif"

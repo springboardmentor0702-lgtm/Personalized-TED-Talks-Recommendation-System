@@ -1,0 +1,7 @@
+atrium   h264,1280,720,136672         dur  12.0s  scrim 0.50  worst contrast (12 frames, p95 pixel) 10.82:1  OK
+cliff    h264,1280,854,327523         dur  10.0s  scrim 0.70  worst contrast (12 frames, p95 pixel)  9.33:1  OK
+doorway  h264,1280,960,322590         dur  10.0s  scrim 0.62 bottom-left only  worst contrast (12 frames, p95 pixel)  5.81:1  OK
+islands  h264,1280,854,111516         dur  10.0s  scrim 0.70  worst contrast (12 frames, p95 pixel)  7.85:1  OK
+lotus    h264,1280,720,223822         dur  10.0s  scrim 0.50  worst contrast (12 frames, p95 pixel)  8.86:1  OK
+moss     h264,1280,854,296569         dur  10.0s  scrim 0.70  worst contrast (12 frames, p95 pixel)  8.13:1  OK
+lowest across all clips: 5.81:1

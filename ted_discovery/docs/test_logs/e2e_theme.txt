@@ -1,0 +1,22 @@
+PASS OS dark: first visit to /home is light
+PASS OS dark: first visit to /discover is light
+PASS OS dark: first visit to /recommendations is light
+PASS OS dark: first visit to /library is light
+PASS OS dark: first visit to /insights is light
+PASS OS dark: first visit to /about is light
+PASS OS dark: first visit to /help is light
+PASS OS dark: first visit to /privacy is light
+PASS OS dark: first visit to /terms is light
+PASS OS light: first visit to /home is light
+PASS OS light: first visit to /discover is light
+PASS OS light: first visit to /recommendations is light
+PASS OS light: first visit to /library is light
+PASS OS light: first visit to /insights is light
+PASS OS light: first visit to /about is light
+PASS OS light: first visit to /help is light
+PASS OS light: first visit to /privacy is light
+PASS OS light: first visit to /terms is light
+PASS toggle switches the app to dark
+PASS chosen theme persists while navigating
+PASS toggle switches back to light
+SUMMARY theme: 21/21 passed

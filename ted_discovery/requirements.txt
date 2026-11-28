@@ -1,0 +1,10 @@
+# CURIO (ted_discovery). Versions are minimums; your existing .venv versions are fine, no upgrades needed.
+streamlit>=1.46
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+joblib>=1.3
+# tests only
+pytest>=7.0
+playwright>=1.40   # optional: browser tests in scripts/

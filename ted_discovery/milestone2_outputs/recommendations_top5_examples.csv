@@ -1,0 +1,26 @@
+rank,talk_id,title,speaker,transcript_sim,tag_sim,combined_sim,url,query_talk_id,query_title
+1,36415,Creative ways to get kids to thrive in school,Olympia Della Flora,0.0916,0.7162,0.4039,https://www.ted.com/talks/olympia_della_flora_creative_ways_to_get_kids_to_thrive_in_school/,66,Do schools kill creativity?
+2,1649,Kids need structure,Colin Powell,0.1036,0.6665,0.385,https://www.ted.com/talks/colin_powell_kids_need_structure/,66,Do schools kill creativity?
+3,1734,"My story, from gangland daughter to star teacher",Pearl Arredondo,0.0838,0.6319,0.3578,https://www.ted.com/talks/pearl_arredondo_my_story_from_gangland_daughter_to_star_teacher/,66,Do schools kill creativity?
+4,45972,A new way to get every child ready for kindergarten,Claudia Miner,0.0737,0.5962,0.3349,https://www.ted.com/talks/claudia_miner_a_new_way_to_get_every_child_ready_for_kindergarten/,66,Do schools kill creativity?
+5,35563,How to teach kids to talk about taboo topics,Liz Kleinrock,0.0863,0.5521,0.3192,https://www.ted.com/talks/liz_kleinrock_how_to_teach_kids_to_talk_about_taboo_topics/,66,Do schools kill creativity?
+1,535,What comes after An Inconvenient Truth?,Al Gore,0.1294,0.5171,0.3232,https://www.ted.com/talks/al_gore_what_comes_after_an_inconvenient_truth/,1,Averting the climate crisis
+2,21646,How China is (and isn't) fighting pollution and climate change,Angel Hsu,0.0911,0.5501,0.3206,https://www.ted.com/talks/angel_hsu_how_china_is_and_isn_t_fighting_pollution_and_climate_change/,1,Averting the climate crisis
+3,74,The route to a sustainable future,Alex Steffen,0.0862,0.5463,0.3163,https://www.ted.com/talks/alex_steffen_the_route_to_a_sustainable_future/,1,Averting the climate crisis
+4,512,A new ecosystem for electric cars,Shai Agassi,0.1008,0.5227,0.3117,https://www.ted.com/talks/shai_agassi_a_new_ecosystem_for_electric_cars/,1,Averting the climate crisis
+5,128,Salvation (and profit) in greentech,John Doerr,0.1223,0.4919,0.3071,https://www.ted.com/talks/john_doerr_salvation_and_profit_in_greentech/,1,Averting the climate crisis
+1,140,New insights on poverty,Hans Rosling,0.2607,0.8247,0.5427,https://www.ted.com/talks/hans_rosling_new_insights_on_poverty/,92,The best stats you've ever seen
+2,620,Let my dataset change your mindset,Hans Rosling,0.3362,0.6277,0.4819,https://www.ted.com/talks/hans_rosling_let_my_dataset_change_your_mindset/,92,The best stats you've ever seen
+3,695,Asia's rise -- how and when,Hans Rosling,0.1727,0.5822,0.3774,https://www.ted.com/talks/hans_rosling_asia_s_rise_how_and_when/,92,The best stats you've ever seen
+4,974,The good news of the decade? We're winning the war against child mortality,Hans Rosling,0.2484,0.4651,0.3567,https://www.ted.com/talks/hans_rosling_the_good_news_of_the_decade_we_re_winning_the_war_against_child_mortality/,92,The best stats you've ever seen
+5,2090,How not to be ignorant about the world,Hans Rosling,0.1477,0.4489,0.2983,https://www.ted.com/talks/hans_and_ola_rosling_how_not_to_be_ignorant_about_the_world/,92,The best stats you've ever seen
+1,14,Software (as) art,Golan Levin,0.0746,0.5524,0.3135,https://www.ted.com/talks/golan_levin_software_as_art/,7,Simplicity sells
+2,2246,New video technology that reveals an object's hidden properties,Abe Davis,0.0787,0.503,0.2908,https://www.ted.com/talks/abe_davis_new_video_technology_that_reveals_an_object_s_hidden_properties/,7,Simplicity sells
+3,131,Rethink the desktop with BumpTop,Anand Agarawala,0.0722,0.4891,0.2806,https://www.ted.com/talks/anand_agarawala_rethink_the_desktop_with_bumptop/,7,Simplicity sells
+4,2815,Why our screens make us less happy,Adam Alter,0.0936,0.4656,0.2796,https://www.ted.com/talks/adam_alter_why_our_screens_make_us_less_happy/,7,Simplicity sells
+5,172,Designing for simplicity,John Maeda,0.1219,0.4165,0.2692,https://www.ted.com/talks/john_maeda_designing_for_simplicity/,7,Simplicity sells
+1,51,Winning the oil endgame,Amory Lovins,0.107,0.5714,0.3392,https://www.ted.com/talks/amory_lovins_winning_the_oil_endgame/,53,Greening the ghetto
+2,1041,3 stories of local eco-entrepreneurship,Majora Carter,0.1729,0.4167,0.2948,https://www.ted.com/talks/majora_carter_3_stories_of_local_eco_entrepreneurship/,53,Greening the ghetto
+3,209,"Rebuilding a neighborhood with beauty, dignity, hope",Bill Strickland,0.1112,0.4508,0.281,https://www.ted.com/talks/bill_strickland_rebuilding_a_neighborhood_with_beauty_dignity_hope/,53,Greening the ghetto
+4,929,How big brands can help save biodiversity,Jason Clay,0.0904,0.4448,0.2676,https://www.ted.com/talks/jason_clay_how_big_brands_can_help_save_biodiversity/,53,Greening the ghetto
+5,42702,Why we need darkness,Diane Knutson,0.0719,0.4598,0.2659,https://www.ted.com/talks/diane_knutson_why_we_need_darkness/,53,Greening the ghetto

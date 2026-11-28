@@ -1,0 +1,32 @@
+2026-11-27 16:39:19.421 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:39:19.422 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:39:19.422 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:39:19.422 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:39:19.423 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:39:19.423 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:39:19.424 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-27 16:39:19.703 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+PASS [66] correct source shown
+PASS [66] source talk excluded
+PASS [66] no duplicates
+PASS [66] result count is 6
+PASS [66] same talks, same order as the production engine
+PASS [1669] correct source shown
+PASS [1669] source talk excluded
+PASS [1669] no duplicates
+PASS [1669] result count is 6
+PASS [1669] same talks, same order as the production engine
+PASS [30300] correct source shown
+PASS [30300] source talk excluded
+PASS [30300] no duplicates
+PASS [30300] result count is 6
+PASS [30300] same talks, same order as the production engine
+PASS production model is transcript_primary
+PASS Show more -> 12 talks, still no duplicates / no source
+PASS Show more keeps the first six in place
+PASS switching sources changes the source talk
+PASS scroll returns to the top after More like this
+PASS scroll was away from top before clicking
+PASS Back restores the previous source
+PASS Back restores the 12 talks I had
+SUMMARY mlt: 23/23 passed
