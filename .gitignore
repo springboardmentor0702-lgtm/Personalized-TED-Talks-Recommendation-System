@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.ipynb_checkpoints.zip
+local_notebooks_backup/
+*_BACKUP.ipynb
+.env
+
+**/.venv/
+**/__pycache__/
+**/.ipynb_checkpoints/
