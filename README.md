@@ -4,7 +4,7 @@ A content-based recommendation system that helps users discover TED Talks based 
 
 ## Live Application
 
-**Explore the application:** https://ted-talks-discovery-9jznbcb7mdf52eiek7ufbx.streamlit.app/
+**Explore the application:** [https://ted-talks-discovery-9jznbcb7mdf52eiek7ufbx.streamlit.app/](https://ted-talks-discovery-9jznbcb7mdf52eiek7ufbx.streamlit.app/)
 
 ## Project Overview
 
