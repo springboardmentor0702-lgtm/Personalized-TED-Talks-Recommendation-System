@@ -245,3 +245,5 @@ The application will open in your browser.
 ---
 
 Developed as a project focused on applying Natural Language Processing and Machine Learning to build a content-based recommendation system.
+<img width="5548" height="4192" alt="springboardmentor0702-lgtm-personalized-ted-talks-recommendation-system-diagram" src="https://github.com/user-attachments/assets/987358a8-602a-48ad-8e17-9262e7662d2d" />
+
