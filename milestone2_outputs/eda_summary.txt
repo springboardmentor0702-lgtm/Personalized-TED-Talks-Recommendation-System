@@ -37,7 +37,7 @@ Top 15 topics:
   humanity: 388
 
 ========== 3. SPEAKER ANALYSIS ==========
-Unique speaker names: 6686
+Unique speaker names: 3353
 Top 10 primary speakers:
   Alex Gendler: 34
   Iseult Gillespie: 19
@@ -108,21 +108,21 @@ Top 10 events:
   TED2016: 75
   TED2011: 70
 Top 15 occupations:
-  author']}: 70
-  {0: ['writer']}: 53
-  activist']}: 51
-  {0: ['author: 49
-  {0: ['journalist']}: 47
-  {0: ['writer: 44
-  {0: ['entrepreneur']}: 42
-  {0: ['artist']}: 41
-  {0: ['architect']}: 38
-  entrepreneur']}: 37
-  {0: ['designer']}: 37
-  {0: ['neuroscientist']}: 32
-  {0: ['psychologist']}: 31
-  {0: ['educator']}: 29
-  {0: ['inventor']}: 28
+  author: 158
+  writer: 143
+  entrepreneur: 105
+  artist: 90
+  activist: 83
+  journalist: 82
+  educator: 69
+  designer: 68
+  inventor: 61
+  neuroscientist: 50
+  architect: 47
+  psychologist: 46
+  musician: 38
+  filmmaker: 38
+  economist: 37
 
 ========== 10. COMMENTS ANALYSIS ==========
 Missing comments: 655
@@ -133,8 +133,8 @@ Maximum comments: 6449
 Potential high-comment outliers using IQR rule: 261
 
 ========== 11. RELATED TALKS ANALYSIS ==========
-Average related talks per entry: 6.50
-Related references not found or unparsed: 2166
+Average related talks per entry: 5.97
+Related references not found or unparsed: 122
 Related-talk references may help with offline checks, but do not prove personalized relevance.
 
 ========== 12. CLEANING AND PREPARATION ==========

@@ -1,15 +1,15 @@
-@"
+# Python
 __pycache__/
+*.pyc
 .venv/
 venv/
 .env
-*.pyc
+.pytest_cache/
 
-# Original datasets
+# Datasets: too large for GitHub, and the licences forbid re-publishing them
 ted_talks_*.csv
-
-# Generated recommendation datasets
 milestone2_outputs/ted_talks_cleaned_for_recommendation.csv
-ted_talks_cleaned.csv
-ted_talks_recommendation_ready.csv
-"@ | Set-Content .gitignore
+/data/
+
+# Trained models: derived from those datasets. Rebuild with: python train.py
+/models/

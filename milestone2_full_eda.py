@@ -68,6 +68,14 @@ def parse_list(value):
 
     try:
         parsed = ast.literal_eval(text)
+        if isinstance(parsed, dict):
+            # Cells such as {0: ['author; activist'], 1: ['designer']}
+            items = []
+            for value in parsed.values():
+                values = value if isinstance(value, list) else [value]
+                for item in values:
+                    items.extend(str(item).split(";"))
+            return [clean_text(x) for x in items if clean_text(x)]
         if isinstance(parsed, (list, tuple, set)):
             return [clean_text(x) for x in parsed if clean_text(x)]
     except (ValueError, SyntaxError):
@@ -795,7 +803,8 @@ if related_col and id_col:
     related_rows = []
 
     for _, row in df.iterrows():
-        references = parse_list(row[related_col])
+        # Cells look like {243: 'Talk title', ...}: the keys are the talk IDs.
+        references = list(ast.literal_eval(row[related_col]))
         found = 0
         not_found = 0
 
