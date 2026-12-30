@@ -20,3 +20,25 @@ Run all automated tests with `python -m pytest`.
 | A dance performance was matched to a violin duet | The report showed two 2012 talks pointing to one talk | Performances without speech are matched by speaker. Test added |
 | The matching chart left out 292 talks | The bars did not add up to 1,200 | Similarities are limited to 0-1 before counting. Test added |
 | Speakers and occupations were misread in the EDA | Entries such as `author']}` in the summary | `parse_list` now reads dictionary cells |
+
+## Milestone 2 (30 December 2026)
+
+| Check | Result |
+|---|---|
+| `python -m pytest` | 75 passed |
+| `python train.py` with a saved Word2Vec model | Finished in 51 seconds |
+| `python tune.py --reuse-grid` run twice | The blend scores were the same both times |
+| Matrix factorization against the textbook formula | Same numbers |
+| Three engines on real requests | Sensible results, about 16 ms per request |
+| Hybrid lists of 100 real users | 57% new talks (70% of the catalogue is new), 448 different talks |
+
+### Problems found and fixed
+
+| Problem | How it was found | Fix |
+|---|---|---|
+| New talks almost never reached the top 10 (2%) | Test with 239 pretend-new talks | Borrowed scores are stretched: 26%, and more right answers |
+| Training was about 30 times slower than needed | Measured one equation: 3.2 ms instead of 0.1 ms | One maths thread, set in `tedrec/__init__.py` |
+| The best ALS settings were at the edge of the range | Reading the tuning table | Range widened from 27 to 64 combinations |
+| Free-text results had no reason | Trying the engine by hand | Reason added, with a test |
+
+Not tested yet: `evaluate.py` (Milestone 3), and training Word2Vec from scratch after the latest changes.

@@ -90,3 +90,53 @@ def talks_by_year(clean, favourites, path):
              xlabel="Year published on TED.com", ylabel="Talks")
     axis.legend(loc="upper left")
     save(figure, path)
+
+
+def important_words(clean, transcript, vectorizer, talk_ids, path, n=8):
+    """The highest TF-IDF words of a few talks: what the content engine 'sees'."""
+    words = vectorizer.get_feature_names_out()
+    figure, axes = plt.subplots(1, len(talk_ids), figsize=(10.5, 3.4))
+    for axis, talk_id in zip(axes, talk_ids):
+        row = int(np.flatnonzero(clean["talk_id"] == talk_id)[0])
+        weights = transcript[row].toarray().ravel()
+        best = np.argsort(-weights)[:n][::-1]
+        axis.barh(words[best], weights[best], height=0.62, color=BLUE)
+        axis.set_title(clean["title"].iat[row], fontsize=10)
+        axis.tick_params(axis="y", colors=INK, length=0)
+        axis.set_xlabel("TF-IDF weight")
+    save(figure, path)
+
+
+def related_vs_random(similarity, related, path, seed):
+    """Do talks that TED calls related really get a higher similarity than random pairs?"""
+    rng = np.random.default_rng(seed)
+    true_pairs = similarity[related]
+    a, b = rng.integers(0, len(similarity), (2, len(true_pairs)))
+    random_pairs = similarity[a[a != b], b[a != b]]
+    bins = np.linspace(0, 0.5, 51)
+    figure, axis = plt.subplots(figsize=(7.5, 3.6))
+    for values, colour, label in ((random_pairs, MUTED, "Random pairs of talks"),
+                                  (true_pairs, BLUE, "Pairs TED lists as related")):
+        share = np.histogram(values.clip(0, 0.5), bins)[0] / len(values)
+        axis.stairs(share, bins, color=colour, linewidth=2, label=label)
+        axis.stairs(share, bins, color=colour, alpha=0.15, fill=True)
+    axis.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}"))
+    axis.set(title="Related talks score clearly higher than random ones", xlim=(0, 0.5), ylim=0,
+             xlabel="Content similarity (0 = nothing in common, last step = 0.5 or more)", ylabel="Share of pairs")
+    axis.legend()
+    save(figure, path)
+    return float(np.median(true_pairs)), float(np.median(random_pairs)), \
+        float(np.quantile(random_pairs, 0.95))
+
+
+def blend_weight(blends, chosen, path):
+    figure, axis = plt.subplots(figsize=(7.5, 3.6))
+    axis.plot(blends["alpha"], blends["ndcg"], color=BLUE, linewidth=2, marker="o", markersize=6)
+    axis.axvline(chosen, color=MUTED, linewidth=1, linestyle="--")
+    axis.annotate(f"chosen: {chosen}", (chosen, blends["ndcg"].min()), xytext=(-6, 0),
+                  textcoords="offset points", ha="right", color=MUTED)
+    axis.grid(axis="y")
+    axis.set(title="Blending beats either engine alone (validation users)",
+             xlabel="Weight of collaborative filtering (0 = content only, 1 = collaborative only)",
+             ylabel="NDCG@10", ylim=0)
+    save(figure, path)

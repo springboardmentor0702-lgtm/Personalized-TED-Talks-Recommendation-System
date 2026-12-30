@@ -28,17 +28,23 @@ TFIDF = dict(
 WORD2VEC = dict(vector_size=100, window=8, min_count=5, sg=1, negative=10, epochs=5)
 
 # How much each part of a talk counts in content similarity.
-# Chosen on the validation half of TED's related-talk lists (see evaluate.py).
-CONTENT_WEIGHTS = dict(transcript=0.4, summary=0.3, tags=0.3)
+# Chosen on the validation half of TED's related-talk lists (see tune.py).
+CONTENT_WEIGHTS = dict(transcript=0.8, summary=0.1, tags=0.1)
 
-# ALS matrix factorization. Chosen on validation favourites (see evaluate.py).
-ALS = dict(factors=64, reg=10.0, alpha=10.0, iterations=12)
+# ALS matrix factorization. Chosen on validation favourites (see tune.py): the smallest
+# model within 2% of the best score.
+ALS = dict(factors=128, reg=200.0, alpha=40.0, iterations=12)
 
 # Final score = ALPHA * collaborative + (1 - ALPHA) * content.
-HYBRID_ALPHA = 0.7
+# Chosen on validation favourites: within 2% of the best score, with the widest variety.
+HYBRID_ALPHA = 0.6
 
 # A talk with no favourites borrows its collaborative score from this many similar talks.
-COLD_START_NEIGHBOURS = 10
+COLD_START_NEIGHBOURS = 20
+
+# Explanations: only call two talks similar, or mention shared users, above these limits.
+CLEARLY_SIMILAR = 0.10
+ENOUGH_SHARED_USERS = 5
 
 # A user needs this many favourites to be used for testing.
 MIN_FAVOURITES_FOR_TEST = 5

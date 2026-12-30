@@ -25,17 +25,17 @@ Two older scripts have names that differ from the PDF's numbering: `milestone1_p
 
 | Module | Requirement | Where | Status |
 |---|---|---|---|
-| 3 | TF-IDF vectors | `tedrec/features.py` | Draft |
-| 3 | Embeddings (Word2Vec) | `tedrec/features.py` | Draft |
-| 3 | Sparse user-item matrix | `tedrec/features.py` | Draft |
-| 3 | Document method and parameter choices | | To do |
-| 3 | Visualise feature importance and similarity | | To do |
-| 4 | Content-based filtering | `tedrec/content_based.py` | Draft |
-| 4 | Collaborative filtering (matrix factorization) | `tedrec/collaborative.py` | Draft |
-| 4 | Hybrid | `tedrec/hybrid.py` | Draft |
-| 4 | Train/test split | `tedrec/evaluation.py` | Draft |
-| 4 | Save trained models | `train.py` | Draft |
-| 4 | Document hyperparameter choices | | To do |
+| 3 | TF-IDF vectors | `tedrec/features.py` | Done |
+| 3 | Embeddings (Word2Vec) | `tedrec/features.py` | Done |
+| 3 | Sparse user-item matrix | `tedrec/features.py` | Done |
+| 3 | Document method and parameter choices | `docs/03_features.md` | Done |
+| 3 | Visualise feature importance and similarity | `reports/features/` | Done |
+| 4 | Content-based filtering | `tedrec/content_based.py` | Done |
+| 4 | Collaborative filtering (matrix factorization) | `tedrec/collaborative.py` | Done |
+| 4 | Hybrid | `tedrec/hybrid.py` | Done |
+| 4 | Train/test split | `tedrec/evaluation.py` | Done |
+| 4 | Save trained models | `train.py` | Done |
+| 4 | Document hyperparameter choices | `tune.py`, `docs/04_engines.md` | Done |
 
 ## Milestone 3
 
