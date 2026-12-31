@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Datasets: too large for GitHub, and the licences forbid re-publishing them
+ted_talks_*.csv
+milestone2_outputs/ted_talks_cleaned_for_recommendation.csv
+/data/
+
+# Trained models: derived from those datasets. Rebuild with: python train.py
+/models/
+
+# Personal editor settings and app passwords (this app needs none)
+.claude/
+.streamlit/secrets.toml
