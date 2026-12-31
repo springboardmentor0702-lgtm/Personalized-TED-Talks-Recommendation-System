@@ -58,4 +58,4 @@ Two older scripts have names that differ from the PDF's numbering: `milestone1_p
 | 7 | README and full documentation | `README.md`, `docs/` | Done |
 | 7 | Presentation slides | `docs/TED_Recommender_Slides.pptx` | Done |
 | 7 | Reproducible code | Full run in an empty folder, see `docs/test_record.md` | Done |
-| 7 | Code on GitHub | | To do |
+| 7 | Code on GitHub | Branch `kashyapanish6373` of the mentor's repository | Done |

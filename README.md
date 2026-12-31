@@ -29,8 +29,8 @@ works for new talks, which are 70% of the catalogue. Compare numbers only within
 You need Python 3.12 and about 2 GB of free space. The commands are for Windows PowerShell.
 
 ```powershell
-git clone https://github.com/kashyapanish6373-cyber/TED-Talks-Recommendation-System.git
-cd TED-Talks-Recommendation-System
+git clone --branch kashyapanish6373 https://github.com/springboardmentor0702-lgtm/Personalized-TED-Talks-Recommendation-System.git
+cd Personalized-TED-Talks-Recommendation-System
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```

@@ -60,7 +60,7 @@ score from its 20 most similar talks with favourites. The page **Why this talk?*
 ## The slides (about 10 minutes)
 
 Open [TED_Recommender_Slides.pptx](TED_Recommender_Slides.pptx). The words to say are in the notes under each
-slide. In PowerPoint, press Alt+F5 to see them while you practise. Add your name to the first slide.
+slide. In PowerPoint, press Alt+F5 to see them while you practise.
 
 Short of time? Show slides 1, 4, 9 and 10, then the demo.
 
@@ -123,8 +123,6 @@ More questions are at the end of each document: [data](02_data.md), [features](0
 [engines](04_engines.md), [evaluation](05_evaluation.md) and [app](06_app.md).
 
 ## My contribution
-
-> **Check this section before you submit it.** Only you know exactly what you did. Change whatever is not right.
 
 | Part | Who |
 |---|---|
