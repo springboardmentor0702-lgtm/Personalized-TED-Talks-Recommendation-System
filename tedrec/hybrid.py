@@ -35,11 +35,10 @@ class Result(NamedTuple):
 
 def scale(scores, seen):
     """Min-max scale each user's scores to 0..1, looking only at unseen talks."""
-    scores = np.where(seen, np.nan, scores)
-    low = np.nanmin(scores, axis=1, keepdims=True)
-    high = np.nanmax(scores, axis=1, keepdims=True)
+    low = np.where(seen, np.inf, scores).min(axis=1, keepdims=True)
+    high = np.where(seen, -np.inf, scores).max(axis=1, keepdims=True)
     spread = np.where(high > low, high - low, 1)
-    return np.nan_to_num((scores - low) / spread, nan=0.0)
+    return np.where(seen, 0.0, (scores - low) / spread)
 
 
 def blend(content, collaborative, seen, alpha):
@@ -225,6 +224,26 @@ class Recommender:
                 partner = titles.iat[liked[int(both.argmax())]]
                 reasons.append(f"{int(both.max())} TED users favourited both this and “{partner}”")
         return reasons
+
+    def evidence(self, talk_id, liked):
+        """What connects a talk to each liked talk: one row per liked talk, closest first."""
+        item, = self.items([talk_id])
+        liked = self.items(liked)
+        both = (self.user_item[:, liked].T @ self.user_item[:, [item]]).toarray().ravel()
+        return pd.DataFrame({
+            "liked_talk": self.catalog["title"].iloc[liked].to_list(),
+            "similarity": np.asarray(self.content.similarity[item])[liked],
+            "shared_users": both.astype(int),
+            "shared_words": [", ".join(self.shared_words(item, i)) for i in liked],
+        }).sort_values("similarity", ascending=False, ignore_index=True)
+
+    def lenders(self, talk_id):
+        """The talks whose collaborative scores a new talk borrows, and their weights."""
+        item, = self.items([talk_id])
+        row = self.borrowing[[item]].tocsr()
+        return pd.DataFrame({
+            "talk": self.catalog["title"].iloc[row.indices].to_list(), "weight": row.data,
+        }).sort_values("weight", ascending=False, ignore_index=True)
 
     def shared_words(self, a, b):
         """The words that add most to the similarity of two talks."""

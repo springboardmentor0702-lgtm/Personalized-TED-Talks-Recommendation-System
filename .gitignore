@@ -13,3 +13,7 @@ milestone2_outputs/ted_talks_cleaned_for_recommendation.csv
 
 # Trained models: derived from those datasets. Rebuild with: python train.py
 /models/
+
+# Personal editor settings and app passwords (this app needs none)
+.claude/
+.streamlit/secrets.toml

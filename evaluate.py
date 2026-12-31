@@ -138,10 +138,10 @@ def main():
     table4.insert(0, "users", per_user.groupby(groups, observed=True).size())
     table4.index.name = "known_favourites"
 
-    table1.round(4).to_csv(REPORTS / "features.csv", index=False)
-    table2.round(4).to_csv(REPORTS / "recommenders.csv", index=False)
-    table3.round(4).to_csv(REPORTS / "cold_start.csv", index=False)
-    table4.round(4).to_csv(REPORTS / "history.csv")
+    table1.round(6).to_csv(REPORTS / "features.csv", index=False)
+    table2.round(6).to_csv(REPORTS / "recommenders.csv", index=False)
+    table3.round(6).to_csv(REPORTS / "cold_start.csv", index=False)
+    table4.round(6).to_csv(REPORTS / "history.csv")
 
     print(f"\n1. Text features, {n_talks:,} test talks\n{table1.round(3).to_string(index=False)}")
     at10 = table2[table2["k"] == 10].drop(columns="k")
@@ -160,7 +160,7 @@ def main():
                                 "ndcg@10_difference": difference.mean(),
                                 "ci_low": low, "ci_high": high})
     comparisons = pd.DataFrame(comparisons)
-    comparisons.round(4).to_csv(REPORTS / "differences.csv", index=False)
+    comparisons.round(6).to_csv(REPORTS / "differences.csv", index=False)
     print(comparisons.round(4).to_string(index=False))
     print(f"\n3. Cold start, {len(per_cold_user):,} users, {n_new} talks treated as new"
           f"\n{table3.round(3).to_string(index=False)}")

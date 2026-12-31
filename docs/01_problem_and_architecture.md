@@ -48,7 +48,8 @@ flowchart TD
     H --> I["Streamlit user interface<br/>app.py"]
 ```
 
-`app.py` is planned for Milestone 4. See [checklist.md](checklist.md) for what is finished.
+`app.py` draws the menu and the sidebar. The pages are in `app_pages/`. The [checklist](checklist.md) shows where
+each requirement is met.
 
 ## Data flow
 

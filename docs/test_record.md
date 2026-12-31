@@ -41,7 +41,7 @@ Run all automated tests with `python -m pytest`.
 | The best ALS settings were at the edge of the range | Reading the tuning table | Range widened from 27 to 64 combinations |
 | Free-text results had no reason | Trying the engine by hand | Reason added, with a test |
 
-Not tested in Milestone 2: training Word2Vec from scratch after the latest changes.
+Training Word2Vec from scratch after the latest changes was tested in Milestone 4.
 
 ## Milestone 3 (30 December 2026)
 
@@ -54,3 +54,32 @@ Not tested in Milestone 2: training Word2Vec from scratch after the latest chang
 
 The hybrid did not beat ALS on talks with user data (difference -0.001, 95% range -0.003 to 0.002). No setting
 was changed after seeing this.
+
+## Milestone 4 (1 January 2027)
+
+| Check | Result |
+|---|---|
+| `python -m pytest` | 142 passed. 47 of them open the pages of the app and click buttons |
+| Full run in an empty folder: new environment, install, data, training, evaluation, all tests | Finished without errors in about 10 minutes |
+| `python tune.py` in the same folder | Finished in 12 minutes and chose the same settings |
+| The 23 report files made there: data, features, tuning, evaluation | Byte-identical to the ones in this repository |
+| The finished app started in that folder and used in the browser | Worked, no errors in the log, about 280 MB of memory |
+| All 8 pages with an empty and a filled profile, at normal and at phone width | No errors, and nothing wider than the screen |
+| `--server.address localhost` | The app answers on this computer only |
+| Slides opened in PowerPoint 2013, every slide checked | 12 slides, no overlaps or cut-off text |
+| Links between the documents | All 44 work |
+| `requirements-lock.txt` | Lists the 54 packages of that new environment, `pip check` found no conflict |
+
+In the empty folder, the two data files were copied in. The download itself was tested in Milestone 1.
+
+### Problems found and fixed
+
+| Problem | How it was found | Fix |
+|---|---|---|
+| The profile disappeared when a button opened another page | Using the app in the browser | `persist_state="session"`, with a test |
+| The blend weight went back to 0.60 on "Why this talk?" | Trying it by hand | Same fix, with a test |
+| The app showed 0.033 where the document says 0.032 | Comparing page and document | Results are saved with 6 decimals, not 4 |
+| Warnings when a user likes every talk | A new test | `scale` in `tedrec/hybrid.py` rewritten. Scores did not change |
+| The score was cut off ("1...") in a narrow window | Taking pictures for the slides | The score has its own place on the card |
+
+Not tested: other people opening the app over a network, a server, macOS or Linux, many users at the same time.

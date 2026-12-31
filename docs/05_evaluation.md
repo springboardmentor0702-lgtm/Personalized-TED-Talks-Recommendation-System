@@ -1,6 +1,6 @@
 # 5. Evaluation and results (Module 5)
 
-Run it with `python evaluate.py` (about one minute, after `train.py`). Tables and charts are saved in
+Run it with `python evaluate.py` (one to two minutes, after `train.py`). Tables and charts are saved in
 [reports/evaluation](../reports/evaluation).
 
 ## The short answer
@@ -23,7 +23,8 @@ We hide some favourites, ask each engine for 10 talks, and count how many hidden
 
 Only the 5,640 users with at least 5 favourites are tested. Once the settings were fixed, the engines learned
 from the first two parts together. No setting was changed after seeing the test results. The script was run
-twice: the second run only added confidence intervals for new talks, and gave identical scores.
+again later, to add confidence intervals and to save more decimals, and the scores stayed the same. A run in
+an empty folder also gave the same files.
 
 ## The metrics
 

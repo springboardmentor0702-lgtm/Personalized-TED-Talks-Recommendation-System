@@ -50,8 +50,12 @@ Two older scripts have names that differ from the PDF's numbering: `milestone1_p
 
 | Module | Requirement | Where | Status |
 |---|---|---|---|
-| 6 | Streamlit app with inputs, top-N list, explanations | | To do |
-| 6 | Screenshots and deployment guide | | To do |
-| 7 | README and full documentation | | To do |
-| 7 | Presentation slides | | To do |
-| 7 | Code on GitHub, reproducible | | To do |
+| 6 | Inputs: liked talks, topics, profile | Sidebar in `app.py`, `app_pages/common.py` | Done |
+| 6 | Top-N list with title, speaker, topics, description, link | `app_pages/recommend.py` | Done |
+| 6 | Explain why a talk is recommended | `app_pages/explain.py` and every card | Done |
+| 6 | Screenshots | `docs/screenshots/` | Done |
+| 6 | Deployment guide | `docs/06_app.md` | Done. Only running it on one computer was tested |
+| 7 | README and full documentation | `README.md`, `docs/` | Done |
+| 7 | Presentation slides | `docs/TED_Recommender_Slides.pptx` | Done |
+| 7 | Reproducible code | Full run in an empty folder, see `docs/test_record.md` | Done |
+| 7 | Code on GitHub | | To do |
