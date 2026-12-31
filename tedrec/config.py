@@ -35,6 +35,9 @@ CONTENT_WEIGHTS = dict(transcript=0.8, summary=0.1, tags=0.1)
 # model within 2% of the best score.
 ALS = dict(factors=128, reg=200.0, alpha=40.0, iterations=12)
 
+# Item-kNN is only used for comparison. Tuned the same way, so the comparison is fair.
+KNN = dict(neighbours=200, shrink=100.0)
+
 # Final score = ALPHA * collaborative + (1 - ALPHA) * content.
 # Chosen on validation favourites: within 2% of the best score, with the widest variety.
 HYBRID_ALPHA = 0.6

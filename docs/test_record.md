@@ -41,4 +41,16 @@ Run all automated tests with `python -m pytest`.
 | The best ALS settings were at the edge of the range | Reading the tuning table | Range widened from 27 to 64 combinations |
 | Free-text results had no reason | Trying the engine by hand | Reason added, with a test |
 
-Not tested yet: `evaluate.py` (Milestone 3), and training Word2Vec from scratch after the latest changes.
+Not tested in Milestone 2: training Word2Vec from scratch after the latest changes.
+
+## Milestone 3 (30 December 2026)
+
+| Check | Result |
+|---|---|
+| Metrics against an example worked out by hand | Same numbers |
+| `python evaluate.py` | Finished in 47 seconds |
+| `python evaluate.py` run twice | Recommender scores identical |
+| `python -m pytest` | 84 passed |
+
+The hybrid did not beat ALS on talks with user data (difference -0.001, 95% range -0.003 to 0.002). No setting
+was changed after seeing this.

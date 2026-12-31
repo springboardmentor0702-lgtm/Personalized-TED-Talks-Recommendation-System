@@ -1,0 +1,7 @@
+test,hybrid_minus,ndcg@10_difference,ci_low,ci_high
+all talks,ALS (collaborative),-0.0007,-0.0034,0.0024
+all talks,Item-kNN (collaborative),0.0135,0.009,0.0179
+all talks,Content-based,0.0811,0.0765,0.0858
+all talks,Popularity,0.0456,0.0389,0.052
+new talks,ALS with borrowed scores,0.0172,0.0142,0.0204
+new talks,Content-based,0.0455,0.0407,0.0505

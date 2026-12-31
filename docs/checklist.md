@@ -41,10 +41,10 @@ Two older scripts have names that differ from the PDF's numbering: `milestone1_p
 
 | Module | Requirement | Where | Status |
 |---|---|---|---|
-| 5 | Precision, Recall, NDCG, MAP | `tedrec/evaluation.py` | Draft |
-| 5 | Compare approaches, analyse trade-offs | `evaluate.py` | Draft |
-| 5 | Plots and comparison tables | | To do |
-| 5 | Justify the final model | | To do |
+| 5 | Precision, Recall, NDCG, MAP | `tedrec/evaluation.py` | Done |
+| 5 | Compare approaches, analyse trade-offs | `evaluate.py` | Done |
+| 5 | Plots and comparison tables | `reports/evaluation/` | Done |
+| 5 | Justify the final model | `docs/05_evaluation.md` | Done |
 
 ## Milestone 4
 

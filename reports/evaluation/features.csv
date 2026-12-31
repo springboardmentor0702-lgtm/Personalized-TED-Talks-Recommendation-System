@@ -1,0 +1,6 @@
+features,precision@10,recall@10,ndcg@10,map@10,hit_rate@10
+Topics only,0.1168,0.1958,0.1888,0.1016,0.6525
+TF-IDF title + description,0.1036,0.1733,0.178,0.0999,0.5916
+Word2Vec transcript,0.1013,0.1704,0.1749,0.0942,0.6136
+TF-IDF transcript,0.213,0.3573,0.3667,0.2313,0.8807
+TF-IDF blend (final),0.2354,0.3949,0.3976,0.2561,0.9061

@@ -140,3 +140,39 @@ def blend_weight(blends, chosen, path):
              xlabel="Weight of collaborative filtering (0 = content only, 1 = collaborative only)",
              ylabel="NDCG@10", ylim=0)
     save(figure, path)
+
+
+def metric_bars(table, highlight, title, path):
+    """One small bar chart per metric (columns), one bar per model (rows)."""
+    figure, axes = plt.subplots(1, table.shape[1], sharey=True,
+                                figsize=(3.2 + 2.3 * table.shape[1], 0.8 + 0.42 * len(table)))
+    colours = [BLUE if name == highlight else "#b5b5b5" for name in table.index]
+    for axis, metric in zip(axes, table.columns):
+        bars = axis.barh(table.index, table[metric], height=0.62, color=colours)
+        axis.bar_label(bars, fmt="%.3f", padding=3, fontsize=9)
+        axis.set_xlim(0, table[metric].max() * 1.28)
+        axis.set_title(metric.split("@")[0].upper() if metric[:2] in ("nd", "ma")
+                       else metric.split("@")[0].capitalize(), fontsize=10)
+        axis.set_xticks([])
+        axis.spines["bottom"].set_visible(False)
+        axis.tick_params(axis="y", length=0, colors=INK)
+    axes[0].invert_yaxis()
+    figure.suptitle(title, x=0.01, ha="left", fontsize=12, fontweight="bold")
+    save(figure, path)
+
+
+def history_lines(table, path):
+    """Quality by number of known favourites, for the three engines."""
+    figure, axis = plt.subplots(figsize=(7.5, 3.8))
+    places = np.arange(len(table))
+    for name, colour in (("Hybrid (final)", BLUE), ("ALS (collaborative)", ORANGE),
+                         ("Content-based", AQUA)):
+        axis.plot(places, table[name], color=colour, linewidth=2, marker="o", markersize=6,
+                  label=name)
+    axis.set_xticks(places, [f"{group}\n{users:,} users"
+                             for group, users in zip(table.index, table["users"])])
+    axis.grid(axis="y")
+    axis.set(title="Which engine is best for which user?", ylim=0,
+             xlabel="Favourites the system already knows", ylabel="NDCG@10")
+    axis.legend(ncols=3, loc="lower center", bbox_to_anchor=(0.5, -0.5))
+    save(figure, path)

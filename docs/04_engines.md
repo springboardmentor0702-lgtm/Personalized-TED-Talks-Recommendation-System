@@ -91,7 +91,8 @@ different scales.
 
 These are validation results. Weights from 0.6 to 0.9 are within 2% of the best score, so we take the one
 that recommends the widest variety of talks. The gain over collaborative filtering alone is small. The clear
-advantages of the hybrid are variety and new talks. Milestone 3 checks this on test data.
+advantages of the hybrid are variety and new talks. On test data
+the small gain disappeared, but both advantages stayed: see [05_evaluation.md](05_evaluation.md).
 
 ### New talks (cold start)
 
@@ -136,7 +137,8 @@ Every reason is calculated from data the engine really used:
 
 `evaluation.split_favourites` hides 20% of each active user's favourites for the final test and 10% for
 choosing settings. "Active" means at least 5 favourites (5,640 users). Everyone else stays in training.
-All settings on this page were chosen on the 10%. The test data has not been used yet; that is Milestone 3.
+All settings on this page were chosen on the 10%. The results on the 20% are in
+[05_evaluation.md](05_evaluation.md).
 
 The model that is saved for the app is trained on **all** favourites, because hiding data only makes sense
 while testing.
